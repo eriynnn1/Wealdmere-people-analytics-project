@@ -1,0 +1,226 @@
+table dim_employee
+	lineageTag: ce534c3e-7aac-445b-95b3-2a5b3ae72e8b
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ae35bbea-b41e-404d-9da5-f998b0bb7821
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: fd1a4cb9-7473-4a2a-bfce-33dbe8f79cb6
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band_at_hire
+		dataType: string
+		lineageTag: e68b726c-fa94-4353-8600-1348e26720c7
+		summarizeBy: none
+		sourceColumn: age_band_at_hire
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_type
+		dataType: string
+		lineageTag: d0e32171-084a-4c54-8ebd-a98dcb30232a
+		summarizeBy: none
+		sourceColumn: contract_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_type
+		dataType: string
+		lineageTag: e242f5ba-6ec4-4648-8534-689eac110e63
+		summarizeBy: none
+		sourceColumn: employment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column work_pattern
+		dataType: string
+		lineageTag: 95cb62c7-4bc0-4695-98ec-245498867d49
+		summarizeBy: none
+		sourceColumn: work_pattern
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift
+		dataType: string
+		lineageTag: ba431cf8-2163-480b-99da-4f4f39cdd355
+		summarizeBy: none
+		sourceColumn: shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: be83a030-c507-4a49-b48f-f67963cc5228
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column termination_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5fdc0673-43b7-4568-9903-60027dd7df44
+		summarizeBy: none
+		sourceColumn: termination_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column leaver_type
+		dataType: string
+		lineageTag: b9528650-3549-46e5-89e1-7ada6b0ab4c0
+		summarizeBy: none
+		sourceColumn: leaver_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column leaver_reason
+		dataType: string
+		lineageTag: bcb25c27-e54e-4a44-8785-4497e6539fc6
+		summarizeBy: none
+		sourceColumn: leaver_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column recruitment_source
+		dataType: string
+		lineageTag: 1074fe10-ff3e-4827-9f05-c2aa03294254
+		summarizeBy: none
+		sourceColumn: recruitment_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: df02cbb0-ee92-42fd-8ec4-ae8e63bb2228
+		summarizeBy: none
+		sourceColumn: manager_employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dcf061d4-f5e5-4404-9cdb-4fb06adbd66e
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b3a4085e-b594-48b8-a14e-d568c39433a9
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_days = IF ( NOT ISBLANK ( [termination_date] ), DATEDIFF ( [hire_date], [termination_date], DAY ) )
+		dataType: int64
+		formatString: 0
+		lineageTag: 37a431d9-1b09-4f07-9626-b19f6c54b786
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_band = VAR d = [service_days] RETURN IF ( ISBLANK ( d ), BLANK (), SWITCH ( TRUE (), d < 91, "Under 3 months", d < 183, "3 to 6 months", d < 365, "6 to 12 months", d < 730, "1 to 2 years", d < 1826, "2 to 5 years", "5 years or more" ) )
+		dataType: string
+		lineageTag: bd2eea79-d3c6-4715-a08e-e6e59d7b6f3d
+		summarizeBy: none
+		sortByColumn: service_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_band_order = VAR d = [service_days] RETURN IF ( ISBLANK ( d ), BLANK (), SWITCH ( TRUE (), d < 91, 1, d < 183, 2, d < 365, 3, d < 730, 4, d < 1826, 5, 6 ) )
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9de6fecd-c36e-49b0-954d-33ef43a16761
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_first_year_resignation = [leaver_type] = "Voluntary" && NOT ISBLANK ( [service_days] ) && [service_days] < 365
+		dataType: boolean
+		lineageTag: dc93d72d-d4f8-4f44-837a-241f8c97e212
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_first_year_cohort = [hire_date] >= DATE ( 2024, 1, 1 ) && [hire_date] <= DATE ( 2025, 9, 30 )
+		dataType: boolean
+		lineageTag: 7fa07ea4-e4a1-459e-b076-cf04e537bf00
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_path = PATH ( [employee_id], [manager_employee_id] )
+		dataType: string
+		lineageTag: 593fabae-356f-47d7-9f4b-5e1d2288cf9e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column path_depth = PATHLENGTH ( [manager_path] )
+		dataType: int64
+		formatString: 0
+		lineageTag: 873aee0b-7cf1-48eb-b863-4099d19b1f4c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_manager_id = IF ( [path_depth] >= 3, PATHITEM ( [manager_path], 3, INTEGER ) )
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f676151-acda-465b-be1d-67fa10a8eae6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_bucket = SWITCH ( TRUE (), ISBLANK ( [leaver_reason] ), BLANK (), [leaver_reason] = "Pay", "Pay", [leaver_reason] = "Hours and Scheduling", "Hours and scheduling", [leaver_reason] = "Personal Circumstances", "Personal circumstances", [leaver_reason] = "Career Progression", "Career progression", "Everything else" )
+		dataType: string
+		lineageTag: ce714045-ca7c-4833-abc8-f5892139bd6f
+		summarizeBy: none
+		sortByColumn: reason_bucket_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_bucket_order = SWITCH ( TRUE (), ISBLANK ( [leaver_reason] ), BLANK (), [leaver_reason] = "Pay", 1, [leaver_reason] = "Hours and Scheduling", 2, [leaver_reason] = "Personal Circumstances", 3, [leaver_reason] = "Career Progression", 5, 4 )
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6b22e04e-08c7-4099-8ee3-747dd890cd95
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_group = SWITCH ( TRUE (), ISBLANK ( [leaver_reason] ), BLANK (), [leaver_reason] IN { "Pay", "Hours and Scheduling" }, "Pay or hours", "Every other reason" )
+		dataType: string
+		lineageTag: 0d6e749a-96d7-4c15-a1ed-a1c6329cf270
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_employee.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"employee_id", Int64.Type}, {"gender", type text}, {"age_band_at_hire", type text}, {"contract_type", type text}, {"employment_type", type text}, {"work_pattern", type text}, {"shift", type text}, {"hire_date", type date}, {"termination_date", type date}, {"leaver_type", type text}, {"leaver_reason", type text}, {"recruitment_source", type text}, {"manager_employee_id", Int64.Type}, {"location_id", Int64.Type}, {"job_id", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

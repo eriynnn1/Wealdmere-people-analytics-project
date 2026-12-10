@@ -1,0 +1,118 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "ov_key",
+ "position": {
+  "x": 230,
+  "y": 252,
+  "z": 2300,
+  "height": 128,
+  "width": 312,
+  "tabOrder": 2300
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "297 fewer store resignations a year",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "13pt",
+           "color": "#FFFFFF",
+           "fontWeight": "bold"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Stores lost 738 colleagues a year to resignation before the reset and 441 after. Allowing for the comparison sites, which barely moved, the estimate is about 287. That fits a reset effect, though a comparison of sites is not a controlled trial.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9pt",
+           "color": "#C4C9E6"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

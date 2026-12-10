@@ -1,0 +1,141 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "me_limits",
+ "position": {
+  "x": 942,
+  "y": 510,
+  "z": 1400,
+  "height": 180,
+  "width": 310,
+  "tabOrder": 1400
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Synthetic data: results describe this scenario only.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Three comparison sites doing different jobs. The placebo (+1.8 points, SE 3.6) and leave-one-out checks (-13.7 to -17.0) support the design, but the quarterly store gap swung between 8 and 22 points before the reset, so parallel trends is an assumption we cannot prove.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Leaving reasons are self-reported. The survey is anonymous, so eNPS links to turnover only at store level, and site results need 10 or more responses.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Absence spells count where and when they start. The pay gap uses base pay at one snapshot, not the statutory figure. Scripts and printed output: analysis folder.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

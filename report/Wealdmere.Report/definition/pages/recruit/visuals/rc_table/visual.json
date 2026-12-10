@@ -1,0 +1,428 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "rc_table",
+ "position": {
+  "x": 755.0,
+  "y": 470,
+  "z": 2600,
+  "height": 220,
+  "width": 495.0,
+  "tabOrder": 2600
+ },
+ "visual": {
+  "visualType": "tableEx",
+  "query": {
+   "queryState": {
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "dim_source"
+          }
+         },
+         "Property": "source"
+        }
+       },
+       "queryRef": "dim_source.source",
+       "nativeQueryRef": "source",
+       "displayName": "Source"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Src Cohort Hires"
+        }
+       },
+       "queryRef": "_Measures.Src Cohort Hires",
+       "nativeQueryRef": "Src Cohort Hires",
+       "displayName": "Hires"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Src Share of Hires"
+        }
+       },
+       "queryRef": "_Measures.Src Share of Hires",
+       "nativeQueryRef": "Src Share of Hires",
+       "displayName": "Share"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Src Offer Acceptance"
+        }
+       },
+       "queryRef": "_Measures.Src Offer Acceptance",
+       "nativeQueryRef": "Src Offer Acceptance",
+       "displayName": "Offer accept"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Src First-Year Resignation"
+        }
+       },
+       "queryRef": "_Measures.Src First-Year Resignation",
+       "nativeQueryRef": "Src First-Year Resignation",
+       "displayName": "Resign yr 1"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Src First-Year Retention"
+        }
+       },
+       "queryRef": "_Measures.Src First-Year Retention",
+       "nativeQueryRef": "Src First-Year Retention",
+       "displayName": "In post day 365"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Src Median Days to Fill"
+        }
+       },
+       "queryRef": "_Measures.Src Median Days to Fill",
+       "nativeQueryRef": "Src Median Days to Fill",
+       "displayName": "Days to fill"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "columnHeaders": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#5F6685'"
+          }
+         }
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'Segoe UI Semibold'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "values": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "8D"
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColorPrimary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#1C2340'"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "grid": [
+    {
+     "properties": {
+      "rowPadding": {
+       "expr": {
+        "Literal": {
+         "Value": "2D"
+        }
+       }
+      },
+      "gridHorizontal": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "gridVertical": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "total": [
+    {
+     "properties": {
+      "totals": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "columnWidth": [
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "104D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "dim_source.source"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "44D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Src Cohort Hires"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "44D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Src Share of Hires"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "66D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Src Offer Acceptance"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "66D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Src First-Year Resignation"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "66D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Src First-Year Retention"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "50D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Src Median Days to Fill"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Source scorecard'"
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "subTitle": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Hire cohort 1 Jan 2024 to 30 Sep 2025  |  day-365 retention counts every kind of exit  |  time to fill barely differs (19 to 23 days)'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

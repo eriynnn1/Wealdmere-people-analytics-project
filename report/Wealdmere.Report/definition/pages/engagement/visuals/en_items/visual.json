@@ -1,0 +1,291 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "en_items",
+ "position": {
+  "x": 228,
+  "y": 410,
+  "z": 1200,
+  "height": 280,
+  "width": 380,
+  "tabOrder": 1200
+ },
+ "visual": {
+  "visualType": "clusteredColumnChart",
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "fact_engagement_survey"
+          }
+         },
+         "Property": "survey_wave"
+        }
+       },
+       "queryRef": "fact_engagement_survey.survey_wave",
+       "nativeQueryRef": "survey_wave",
+       "active": true,
+       "displayName": "Wave"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Store Rota Score"
+        }
+       },
+       "queryRef": "_Measures.Store Rota Score",
+       "nativeQueryRef": "Store Rota Score",
+       "displayName": "My rota and hours work for me"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Store Fair Pay Score"
+        }
+       },
+       "queryRef": "_Measures.Store Fair Pay Score",
+       "nativeQueryRef": "Store Fair Pay Score",
+       "displayName": "I am paid fairly"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Store Career Score"
+        }
+       },
+       "queryRef": "_Measures.Store Career Score",
+       "nativeQueryRef": "Store Career Score",
+       "displayName": "I can see a future here"
+      }
+     ]
+    }
+   },
+   "sortDefinition": {
+    "sort": [
+     {
+      "field": {
+       "Column": {
+        "Expression": {
+         "SourceRef": {
+          "Entity": "fact_engagement_survey"
+         }
+        },
+        "Property": "survey_wave"
+       }
+      },
+      "direction": "Ascending"
+     }
+    ]
+   }
+  },
+  "objects": {
+   "labels": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "valueAxis": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "legend": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dataPoint": [
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#3346A6'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Store Rota Score"
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#2B8C83'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Store Fair Pay Score"
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#9AA1B9'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Store Career Score"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Rota and pay scores rose about 0.9 points; career rose 0.3'"
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "subTitle": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Store colleagues, average agreement on a 1 to 5 scale'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

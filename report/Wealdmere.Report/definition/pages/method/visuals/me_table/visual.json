@@ -1,0 +1,341 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "me_table",
+ "position": {
+  "x": 228,
+  "y": 112,
+  "z": 1100,
+  "height": 578,
+  "width": 680,
+  "tabOrder": 1100
+ },
+ "visual": {
+  "visualType": "tableEx",
+  "query": {
+   "queryState": {
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "MethodNotes"
+          }
+         },
+         "Property": "number"
+        }
+       },
+       "queryRef": "MethodNotes.number",
+       "nativeQueryRef": "number",
+       "displayName": "Number"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "MethodNotes"
+          }
+         },
+         "Property": "measure"
+        }
+       },
+       "queryRef": "MethodNotes.measure",
+       "nativeQueryRef": "measure",
+       "displayName": "Measure"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "MethodNotes"
+          }
+         },
+         "Property": "filter"
+        }
+       },
+       "queryRef": "MethodNotes.filter",
+       "nativeQueryRef": "filter",
+       "displayName": "Filter"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "MethodNotes"
+          }
+         },
+         "Property": "period"
+        }
+       },
+       "queryRef": "MethodNotes.period",
+       "nativeQueryRef": "period",
+       "displayName": "Period"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "columnHeaders": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#5F6685'"
+          }
+         }
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'Segoe UI Semibold'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "values": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9.5D"
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColorPrimary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#1C2340'"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "grid": [
+    {
+     "properties": {
+      "rowPadding": {
+       "expr": {
+        "Literal": {
+         "Value": "5D"
+        }
+       }
+      },
+      "gridHorizontal": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "gridVertical": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "total": [
+    {
+     "properties": {
+      "totals": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "columnWidth": [
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "150D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "MethodNotes.number"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "250D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "MethodNotes.measure"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "140D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "MethodNotes.filter"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "120D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "MethodNotes.period"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Every headline number and its cut'"
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "subTitle": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Turnover has no leaver flag: a leaving row is the month containing termination_date (month_end_date = EOMONTH(termination_date, 0))'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

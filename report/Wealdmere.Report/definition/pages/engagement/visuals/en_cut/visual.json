@@ -1,0 +1,129 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "en_cut",
+ "position": {
+  "x": 642,
+  "y": 516,
+  "z": 1400,
+  "height": 172,
+  "width": 602,
+  "tabOrder": 1400
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Across stores the link is clear: the quarter of store-waves with the highest eNPS had 18% annualised voluntary turnover over the next six months, against 30% to 42% for the other three quarters.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9.5pt",
+           "color": "#FFFFFF"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Within a store it disappears. The change in each store's eNPS from October 2024 to October 2025 does not predict the change in its turnover (r = -0.08, 50 stores). eNPS is an early warning of which stores are at risk; it does not show that lifting one store's score will keep its people.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9pt",
+           "color": "#C4C9E6"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "15 store-waves with fewer than 10 responses are not shown, to protect anonymity.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8pt",
+           "color": "#C4C9E6"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

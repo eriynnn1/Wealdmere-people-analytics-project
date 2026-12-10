@@ -1,0 +1,155 @@
+table StoreWave
+	lineageTag: 7b8a2182-e1e7-49dc-a0b8-2b2e3a2b9b0a
+
+	column 'location_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: c11bc5c4-4ae4-4f73-94fc-9648179d88b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fact_engagement_survey[location_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'survey_wave'
+		dataType: string
+		lineageTag: 2d629779-353b-44d1-ad13-9b946d93eb43
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fact_engagement_survey[survey_wave]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'wave_close_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8d6be763-bf9d-466d-b96b-84480a1e0465
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fact_engagement_survey[wave_close_date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'site_name'
+		dataType: string
+		lineageTag: fc94cf25-cf92-4eac-b15a-d06734009dd5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [site_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'responses'
+		dataType: int64
+		formatString: 0
+		lineageTag: 04fbef8d-4eff-4ed0-be08-34a23350902c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [responses]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'enps'
+		dataType: double
+		formatString: 0
+		lineageTag: 2b949577-8e3a-47da-8673-53a9d9e7fcef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [enps]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'vol_leavers_next6m'
+		dataType: int64
+		formatString: 0
+		lineageTag: cf8fd715-f5ef-458d-af8d-c73341b1c1bb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [vol_leavers_next6m]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'hc_rows_next6m'
+		dataType: int64
+		formatString: 0
+		lineageTag: 76d374d0-2afc-4e1e-9c19-e4605f4e4540
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [hc_rows_next6m]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'turnover_next6m'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f8186c2c-10d3-47fc-91ff-c48967eda4d6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [turnover_next6m]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'in_test'
+		dataType: boolean
+		lineageTag: 564c97ce-d971-4492-8b09-a1ad2a711fff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [in_test]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StoreWave = calculated
+		mode: import
+		source =
+				VAR base =
+				    SUMMARIZE (
+				        FILTER ( fact_engagement_survey, fact_engagement_survey[survey_group] = "Store" ),
+				        fact_engagement_survey[location_id],
+				        fact_engagement_survey[survey_wave],
+				        fact_engagement_survey[wave_close_date]
+				    )
+				VAR scored =
+				    ADDCOLUMNS (
+				        base,
+				        "site_name", LOOKUPVALUE ( dim_location[site_name], dim_location[location_id], fact_engagement_survey[location_id] ),
+				        "responses", CALCULATE ( COUNTROWS ( fact_engagement_survey ) ),
+				        "enps",
+				            VAR n = CALCULATE ( COUNTROWS ( fact_engagement_survey ) )
+				            VAR p = CALCULATE ( COUNTROWS ( fact_engagement_survey ), fact_engagement_survey[enps_score] >= 9 )
+				            VAR d = CALCULATE ( COUNTROWS ( fact_engagement_survey ), fact_engagement_survey[enps_score] <= 6 )
+				            RETURN IF ( n >= 10, ( DIVIDE ( p, n ) - DIVIDE ( d, n ) ) * 100 ),
+				        "vol_leavers_next6m",
+				            VAR loc = fact_engagement_survey[location_id]
+				            VAR c = fact_engagement_survey[wave_close_date]
+				            RETURN
+				                COUNTROWS (
+				                    FILTER (
+				                        ALL ( fact_headcount_monthly ),
+				                        fact_headcount_monthly[location_id] = loc
+				                            && fact_headcount_monthly[month_end_date] > EOMONTH ( c, 0 )
+				                            && fact_headcount_monthly[month_end_date] <= EOMONTH ( c, 6 )
+				                            && fact_headcount_monthly[is_vol_leave_row]
+				                    )
+				                ) + 0,
+				        "hc_rows_next6m",
+				            VAR loc = fact_engagement_survey[location_id]
+				            VAR c = fact_engagement_survey[wave_close_date]
+				            RETURN
+				                COUNTROWS (
+				                    FILTER (
+				                        ALL ( fact_headcount_monthly ),
+				                        fact_headcount_monthly[location_id] = loc
+				                            && fact_headcount_monthly[month_end_date] > EOMONTH ( c, 0 )
+				                            && fact_headcount_monthly[month_end_date] <= EOMONTH ( c, 6 )
+				                            && fact_headcount_monthly[headcount_flag]
+				                    )
+				                )
+				    )
+				RETURN
+				    ADDCOLUMNS (
+				        scored,
+				        "turnover_next6m", DIVIDE ( [vol_leavers_next6m], [hc_rows_next6m] ) * 12,
+				        "in_test", [responses] >= 10 && fact_engagement_survey[survey_wave] IN { "October 2024", "October 2025" }
+				    )
+
+	annotation PBI_Id = 86457b74ee554f1084696280aa59fa6d

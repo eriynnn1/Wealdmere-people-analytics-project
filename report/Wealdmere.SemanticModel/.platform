@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Wealdmere People Review"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5c0e6c43-ec1f-4fb8-85c8-4243c2a67a05"
+  }
+}

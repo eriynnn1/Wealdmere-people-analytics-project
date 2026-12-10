@@ -1,0 +1,340 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "st_risk",
+ "position": {
+  "x": 710,
+  "y": 228,
+  "z": 2400,
+  "height": 308,
+  "width": 318,
+  "tabOrder": 2400
+ },
+ "visual": {
+  "visualType": "scatterChart",
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "dim_location"
+          }
+         },
+         "Property": "site_name"
+        }
+       },
+       "queryRef": "dim_location.site_name",
+       "nativeQueryRef": "site_name",
+       "active": true,
+       "displayName": "Store"
+      }
+     ]
+    },
+    "Series": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "dim_location"
+          }
+         },
+         "Property": "area_team"
+        }
+       },
+       "queryRef": "dim_location.area_team",
+       "nativeQueryRef": "area_team",
+       "displayName": "Area team"
+      }
+     ]
+    },
+    "X": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Store Change pts"
+        }
+       },
+       "queryRef": "_Measures.Store Change pts",
+       "nativeQueryRef": "Store Change pts",
+       "displayName": "Change, points"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Store Turnover Post"
+        }
+       },
+       "queryRef": "_Measures.Store Turnover Post",
+       "nativeQueryRef": "Store Turnover Post",
+       "displayName": "Voluntary turnover, Post-Reset"
+      }
+     ]
+    },
+    "Size": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Expected Resignations a Year"
+        }
+       },
+       "queryRef": "_Measures.Expected Resignations a Year",
+       "nativeQueryRef": "Expected Resignations a Year",
+       "displayName": "Resignations a year"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "labels": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "valueAxis": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "legend": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "categoryAxis": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "y1AxisReferenceLine": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "0.244D"
+        }
+       }
+      },
+      "lineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#B8862B'"
+          }
+         }
+        }
+       }
+      },
+      "style": {
+       "expr": {
+        "Literal": {
+         "Value": "'dashed'"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "0"
+     }
+    }
+   ],
+   "xAxisReferenceLine": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "-2.0D"
+        }
+       }
+      },
+      "lineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#B8862B'"
+          }
+         }
+        }
+       }
+      },
+      "style": {
+       "expr": {
+        "Literal": {
+         "Value": "'dashed'"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "0"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Top right first: 9 stores are above 24.4% and did not improve'"
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "subTitle": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'x: change in points  |  y: turnover after the reset  |  size: resignations a year  |  dashed: -2 points and the 24.4% store rate  |  colour: area team'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

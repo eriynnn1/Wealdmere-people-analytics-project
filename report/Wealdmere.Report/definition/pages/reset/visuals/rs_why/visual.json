@@ -1,0 +1,167 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "rs_why",
+ "position": {
+  "x": 974,
+  "y": 254,
+  "z": 2500,
+  "height": 434,
+  "width": 270,
+  "tabOrder": 2500
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Exits for pay or hours: 22.2 to 6.6 per 100 a year",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "13pt",
+           "color": "#FFFFFF",
+           "fontWeight": "bold"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Every other reason together moved from 19.6 to 17.8. That does not rule out a cooler job market, but it does not show one either.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9pt",
+           "color": "#C4C9E6"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "The comparison is the one Card and Krueger used for New Jersey's 1992 minimum wage rise: the change where the policy applied, minus the change at similar sites left alone. As a historical parallel, not evidence: Henry Ford's $5 day in 1914 paid above the going rate partly to cut quits.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9pt",
+           "color": "#C4C9E6"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "The reset changed rotas, hours and pay at once. Pay exits fell 8.4 and hours exits 7.3, so the data cannot say which lever did more. Cutting one part in 2027 would be a bet.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9pt",
+           "color": "#C4C9E6"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Is it just a different workforce?",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9pt",
+           "color": "#F3E6C8",
+           "fontWeight": "bold"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Hold the Pre-Reset age and contract mix fixed and Post-Reset store turnover would be 25.0%, close to the 24.4% seen. Fewer people left; it was the same kind of workforce.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9pt",
+           "color": "#C4C9E6"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

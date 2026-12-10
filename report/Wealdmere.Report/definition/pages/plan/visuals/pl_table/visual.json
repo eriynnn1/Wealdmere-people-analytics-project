@@ -1,0 +1,370 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "pl_table",
+ "position": {
+  "x": 228,
+  "y": 338,
+  "z": 2800,
+  "height": 352,
+  "width": 1022,
+  "tabOrder": 2800
+ },
+ "visual": {
+  "visualType": "tableEx",
+  "query": {
+   "queryState": {
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "PlanAction"
+          }
+         },
+         "Property": "priority"
+        }
+       },
+       "queryRef": "PlanAction.priority",
+       "nativeQueryRef": "priority",
+       "displayName": "#"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "PlanAction"
+          }
+         },
+         "Property": "action"
+        }
+       },
+       "queryRef": "PlanAction.action",
+       "nativeQueryRef": "action",
+       "displayName": "Priority for 2027"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "PlanAction"
+          }
+         },
+         "Property": "evidence"
+        }
+       },
+       "queryRef": "PlanAction.evidence",
+       "nativeQueryRef": "evidence",
+       "displayName": "Measured finding"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "PlanAction"
+          }
+         },
+         "Property": "watch"
+        }
+       },
+       "queryRef": "PlanAction.watch",
+       "nativeQueryRef": "watch",
+       "displayName": "Measure to watch"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "PlanAction"
+          }
+         },
+         "Property": "when"
+        }
+       },
+       "queryRef": "PlanAction.when",
+       "nativeQueryRef": "when",
+       "displayName": "When and who"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "columnHeaders": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#5F6685'"
+          }
+         }
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'Segoe UI Semibold'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "values": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "8.5D"
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColorPrimary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#1C2340'"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "grid": [
+    {
+     "properties": {
+      "rowPadding": {
+       "expr": {
+        "Literal": {
+         "Value": "2D"
+        }
+       }
+      },
+      "gridHorizontal": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "gridVertical": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "total": [
+    {
+     "properties": {
+      "totals": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "columnWidth": [
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "26D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "PlanAction.priority"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "270D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "PlanAction.action"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "410D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "PlanAction.evidence"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "170D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "PlanAction.watch"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "125D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "PlanAction.when"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'The 2027 people plan'"
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "subTitle": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Ordered by size of the measured effect and how directly the data supports the action'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

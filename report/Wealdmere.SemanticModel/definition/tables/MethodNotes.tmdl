@@ -1,0 +1,86 @@
+table MethodNotes
+	lineageTag: c50623d4-c41f-451e-8989-10607471a888
+
+	column 'n'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee7d4795-a8e2-4984-8962-2af16c8ca4aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [n]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'number'
+		dataType: string
+		lineageTag: 4015d6e3-b43b-4314-8fa4-ae3866f4c269
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'measure'
+		dataType: string
+		lineageTag: 2287955b-bbfe-4c48-bf71-c6044bc61099
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [measure]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'filter'
+		dataType: string
+		lineageTag: e7e17758-d008-4925-b93f-a58bb5e6a07d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [filter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'period'
+		dataType: string
+		lineageTag: fb5bbc7b-9a21-4932-86c5-d1702b950a7a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [period]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MethodNotes = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "n", INTEGER, "number", STRING, "measure", STRING, "filter", STRING, "period", STRING,
+				    {
+				        { 1, "Store turnover 41.8% to 24.4%", "Voluntary leaving rows / month-end headcount rows x 12 (brief measure)", "site_type = Store", "Pre-Reset vs Post-Reset; Transition left out" },
+				        { 2, "Gap vs comparison sites -15.9 pts (fixed effects -15.8)", "Difference in differences on the brief measure; check: site-month turnover on reset x post with site and month fixed effects, headcount weights, SEs clustered by site", "Stores vs DC and contact centre (63 sites)", "Pre-Reset and Post-Reset months" },
+				        { 3, "Placebo +1.8 pts (SE 3.6)", "Same model with a fake reset in October 2024", "Same sites", "Pre-Reset months only" },
+				        { 4, "Pay or hours exits 22.2 to 6.6", "Voluntary leaving rows with reason Pay or Hours and Scheduling per 100 colleagues a year", "Stores", "Pre-Reset vs Post-Reset" },
+				        { 5, "eNPS vs next-6-month turnover r = -0.44; top quarter 18% vs 30% to 42%", "Store eNPS (% 9-10 minus % 0-6) vs annualised voluntary turnover in the 6 months after the wave closed; quarters of store-waves by eNPS, leavers pooled over headcount rows", "Store-waves with 10+ responses (107)", "Oct 2024 and Oct 2025 waves; June 2026 has only 3 months of follow-up" },
+				        { 6, "52.4% leave in year one", "Voluntary leavers with termination minus hire under 365 days", "All sites, 2,224 voluntary leavers", "Leavers Jan 2024 to Sep 2026" },
+				        { 7, "First-year resignation by source", "Voluntary leavers within 365 days / hires", "Hire cohort 1 Jan 2024 to 30 Sep 2025 (1,920)", "Each hire followed for a full year" },
+				        { 8, "Time to fill", "Median days_to_fill", "Status Filled or Offer Accepted", "Requisitions opened Jan 2024 to Sep 2026" },
+				        { 9, "Offer acceptance", "SUM offers_accepted / SUM offers", "External sources only (Internal left out)", "All requisitions" },
+				        { 10, "Absence rate 2.71%", "SUM working_days_lost / SUM available_working_days; shift filtered on each table's own shift column", "All sites", "Spells by start date, Jan 2024 to Sep 2026" },
+				        { 11, "Median pay gap 6.3%", "(male median - female median) / male median, base hourly_rate", "headcount_flag = TRUE", "Snapshot 30 April 2026; base pay only, not the statutory calculation" },
+				        { 12, "Grade-adjusted gaps: mean 0.1% (raw 4.3%), median -0.1% (raw 6.3%)", "Women re-weighted to the male grade mix, then mean and weighted median recomputed; G8 (one woman, no men) gets weight 0", "Same snapshot", "30 April 2026" },
+				        { 13, "Leave-one-out: -13.7 to -17.0 pts", "Reset effect re-estimated dropping each comparison site in turn", "Stores vs the remaining two comparison sites", "Pre-Reset vs Post-Reset" },
+				        { 14, "Adjusted first-year resignation: referral 20.6%, job board 52.9%", "Logit with source, age band at hire, job family, site type, contract type and hire period; average predicted probability by source", "Hire cohort (1,920)", "1 Jan 2024 to 30 Sep 2025 hires" },
+				        { 15, "Day-365 retention: referral 72.7%, job board 41.5%", "Hires still employed 365 days after hire, any exit type counted as a loss", "Hire cohort (1,920)", "1 Jan 2024 to 30 Sep 2025 hires" },
+				        { 16, "Pay and hours explain 15.6 of the 17.4-point fall", "Change in store voluntary leavers per 100 a year by reason; the parts sum to the total", "Stores", "Pre-Reset vs Post-Reset" },
+				        { 17, "Extra pay £527k a year; break-even £1,835 per leaver (£6,150 with hours), at 100% credited; illustrative scenario", "March 2025 store weekly base pay x 52 x 1.67 points (average hourly pay growth March to July 2025 for colleagues in the same job: stores 8.54%, DCs and contact centre 6.87%); extra hours approximated as the change in average contracted hours (0.98 h a week) x 1,805 July colleagues x £13.45 average rate x 52", "Stores", "March and July 2025 snapshots" },
+				        { 18, "Improved stores: change below minus the threshold", "Threshold of 2 points is a management screen, not a significance test; switch to 0, 3 or 5 on the store page (0 gives 50 and 10)", "Stores", "Pre-Reset vs Post-Reset" },
+				        { 19, "Same mix, same answer: 25.0% at pre-reset mix", "Post-Reset store turnover re-weighted to the Pre-Reset age band x contract type mix (actual 24.4%)", "Stores", "Pre-Reset vs Post-Reset" },
+				        { 20, "Same season: Q3 stores 41.0 to 27.1 to 21.0", "Third quarter of 2024, 2025, 2026; comparison sites 22.7, 28.6, 23.2", "Stores vs DC and contact centre", "Jul to Sep each year" },
+				        { 21, "Rate ratio 0.62", "Store Post/Pre turnover ratio (0.58) over the comparison ratio (0.95): a 38% relative fall", "Stores vs DC and contact centre", "Pre-Reset vs Post-Reset" },
+				        { 22, "Store requisitions -39% (comparison -13%)", "Requisitions opened per 100 colleagues a year", "By site group", "Pre-Reset vs Post-Reset" },
+				        { 23, "Midlands area team: 44.1% to 35.4%", "Reporting line built with PATH over manager_employee_id; area team = level-3 manager of most colleagues in each store, named by the regions its stores sit in", "Stores, six area teams of 10", "Pre-Reset vs Post-Reset" },
+				        { 27, "297 observed, about 287 estimated", "Observed: store resignations a year 738 before, 441 after. Estimate: gap vs comparison sites (-15.9 pts) x average Post-Reset store headcount; the plan page uses the estimate", "Stores", "Pre-Reset vs Post-Reset" },
+				        { 24, "Regression to the mean check", "Pre-Reset exits for reasons the reset did not target predict a store's fall (r = -0.68) almost as well as pay and hours exits (-0.74); with Pre-Reset total turnover held fixed, pay and hours exits add -0.24 (SE 0.27)", "60 stores", "Pre-Reset vs Post-Reset" },
+				        { 25, "Recruitment source", "dim_employee recruitment_source, one value per colleague set at hire (matches fact_recruitment for 96% of linked hires)", "Hire cohort (1,920)", "1 Jan 2024 to 30 Sep 2025 hires" },
+				        { 26, "Reproducibility", "Python scripts (pandas, numpy, scipy) and their printed output ship in the analysis folder: DiD and fixed effects, placebo, logit, re-weighting", "All", "All" }
+				    }
+				)
+
+	annotation PBI_Id = 5a7a95e7c0f8488c8cdaa9e89b631889

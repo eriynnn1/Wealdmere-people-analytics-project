@@ -1,0 +1,285 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "ov_trend",
+ "position": {
+  "x": 570,
+  "y": 228,
+  "z": 2500,
+  "height": 298,
+  "width": 680,
+  "tabOrder": 2500
+ },
+ "visual": {
+  "visualType": "lineChart",
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "dim_date"
+          }
+         },
+         "Property": "quarter_label"
+        }
+       },
+       "queryRef": "dim_date.quarter_label",
+       "nativeQueryRef": "quarter_label",
+       "active": true,
+       "displayName": "Quarter"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Store Turnover"
+        }
+       },
+       "queryRef": "_Measures.Store Turnover",
+       "nativeQueryRef": "Store Turnover",
+       "displayName": "Stores (reset)"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "DC and CC Turnover"
+        }
+       },
+       "queryRef": "_Measures.DC and CC Turnover",
+       "nativeQueryRef": "DC and CC Turnover",
+       "displayName": "DC and contact centre"
+      }
+     ]
+    }
+   },
+   "sortDefinition": {
+    "sort": [
+     {
+      "field": {
+       "Column": {
+        "Expression": {
+         "SourceRef": {
+          "Entity": "dim_date"
+         }
+        },
+        "Property": "quarter_label"
+       }
+      },
+      "direction": "Ascending"
+     }
+    ]
+   }
+  },
+  "objects": {
+   "labels": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "valueAxis": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "legend": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dataPoint": [
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#3346A6'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.Store Turnover"
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#9AA1B9'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "_Measures.DC and CC Turnover"
+     }
+    }
+   ],
+   "lineStyles": [
+    {
+     "properties": {
+      "strokeWidth": {
+       "expr": {
+        "Literal": {
+         "Value": "3D"
+        }
+       }
+      },
+      "showMarker": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "markerSize": {
+       "expr": {
+        "Literal": {
+         "Value": "4D"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Store turnover dropped as the reset rolled out in 2025 Q2. The comparison sites showed no lasting change.'"
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "subTitle": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Annualised voluntary turnover by quarter  |  the grey line is the test group, not a safe zone: the contact centre (33.6%) now has the highest turnover of any site group'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

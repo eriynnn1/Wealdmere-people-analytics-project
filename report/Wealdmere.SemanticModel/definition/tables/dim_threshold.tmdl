@@ -1,0 +1,19 @@
+table dim_threshold
+	lineageTag: 0e303c30-4fa1-4c98-9758-0a8333f4fda5
+
+	column 'threshold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4be0ce5b-0fd4-4da2-84b4-890ea9586371
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [threshold]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_threshold = calculated
+		mode: import
+		source =
+				DATATABLE ( "threshold", INTEGER, { {0}, {2}, {3}, {5} } )
+
+	annotation PBI_Id = 5f2bd343bcf74b21a9028667eb720b3e

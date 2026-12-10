@@ -1,0 +1,30 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "dim_date", "dim_location", "dim_grade", "dim_job", "dim_employee", "fact_headcount_monthly", "fact_recruitment", "fact_absence", "fact_engagement_survey"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dim_date
+ref table dim_location
+ref table dim_grade
+ref table dim_job
+ref table dim_employee
+ref table fact_headcount_monthly
+ref table fact_recruitment
+ref table fact_absence
+ref table fact_engagement_survey
+ref table dim_source
+ref table dim_shift
+ref table StoreWave
+ref table PlanAction
+ref table MethodNotes
+ref table ReplacementCost
+ref table dim_threshold
+ref table dim_attribution
+ref table _Measures

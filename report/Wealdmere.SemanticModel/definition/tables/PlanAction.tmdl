@@ -1,0 +1,80 @@
+table PlanAction
+	lineageTag: a9a5f4c3-4323-4c99-823c-f92893e835e0
+
+	column 'priority'
+		dataType: int64
+		formatString: 0
+		lineageTag: 036672fd-2112-475b-ae6d-808ba8e3d641
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [priority]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'action'
+		dataType: string
+		lineageTag: 47f1840a-300f-4edc-9969-0cd1c0c5eb39
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [action]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'evidence'
+		dataType: string
+		lineageTag: 4efcbf7e-5e34-4360-a929-134d5cd9d4bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [evidence]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'watch'
+		dataType: string
+		lineageTag: 72d10692-a67a-4bb4-98e2-5df2189a33f0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [watch]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'when'
+		dataType: string
+		lineageTag: c3cb4ae8-5dc9-492b-837b-8f322a00112e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [when]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PlanAction = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "priority", INTEGER, "action", STRING, "evidence", STRING, "watch", STRING, "when", STRING,
+				    {
+				        { 1, "Keep the reset and protect its premium over the National Living Wage at every April uprating",
+				             "Store pay and hours exits fell from 22.2 to 6.6 per 100 colleagues a year; other reasons moved from 19.6 to 17.8",
+				             "Store entry rate vs NLW; store voluntary turnover", "Every April; Reward" },
+				        { 2, "Pilot a larger referral share in some stores and fix the first 90 days",
+				             "Job boards bring 36% of hires and 53.7% resign in year one; referrals bring 14% and 20.7% resign (20.6% vs 52.9% after adjustment). Referrals can narrow who gets hired, so track the mix",
+				             "First-year resignation by source; who is referred", "Days 31 to 90; Talent team" },
+				        { 3, "Start the store review with the Midlands area team",
+				             "The Midlands area team fell about 9 points (44.1% to 35.4%) while the other five fell 18 to 22; it holds 4 of the 11 stores with limited improvement and 5 of the 10 highest-turnover stores",
+				             "Area team turnover; store-manager changes", "Days 0 to 30; Retail operations" },
+				        { 4, "Pilot the reset's rota and pay terms at the contact centre, with the DCs as comparison",
+				             "Its turnover is now the highest of any site group (37.8% to 33.6%; stores 24.4%), eNPS is -39, and pay is behind 23% of its Post-Reset exits",
+				             "Contact centre turnover against the DCs, before and after", "Months 3 to 6; Contact centre head" },
+				        { 5, "Build a store career path",
+				             "Career progression is now the top reason store colleagues give for leaving, up from 5.8 to 7.4 per 100 a year",
+				             "Career progression exits; internal fills", "Months 3 to 6; People team" },
+				        { 6, "Target night-shift absence at the distribution centres",
+				             "Night shift loses 5.8% of available days to sickness, 2.1 times the company rate of 2.7%",
+				             "Night-shift absence rate by quarter", "From Q1 2027; DC managers" },
+				        { 7, "Audit G4 pay; review access to higher-paid grades, internal progression and barriers to entry",
+				             "At the male grade mix the women's median and mean gaps are both about zero; G4 is the only grade with a median gap above 2% (3.8%)",
+				             "Median gap at April snapshot; female share of G3 and above", "Audit days 0 to 30; Reward" }
+				    }
+				)
+
+	annotation PBI_Id = 2b6fdf63f5534ec9b30ff75308d97b40

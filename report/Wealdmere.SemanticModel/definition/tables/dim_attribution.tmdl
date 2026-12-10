@@ -1,0 +1,19 @@
+table dim_attribution
+	lineageTag: a4fab573-a7d8-490f-9692-0c578f3ce618
+
+	column 'share'
+		dataType: double
+		formatString: 0%
+		lineageTag: f9f8ad1d-8ea2-4e42-a41d-886c9b5c9c37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [share]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_attribution = calculated
+		mode: import
+		source =
+				DATATABLE ( "share", DOUBLE, { {0.5}, {0.75}, {1.0} } )
+
+	annotation PBI_Id = afbd59a3aaab4c5f8dfcb5cccdb6284b

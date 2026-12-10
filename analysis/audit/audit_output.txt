@@ -1,0 +1,182 @@
+OK store pre: claim 41.8 | data 41.807
+OK store post: claim 24.4 | data 24.427
+OK comp pre: claim 27.3 | data 27.309
+OK comp post: claim 25.9 | data 25.854
+OK store change: claim -17.4 | data -17.38
+OK comp change: claim -1.5 | data -1.455
+OK DiD: claim -15.9 | data -15.925
+OK Distribution Centre pre: claim 23.3 | data 23.317
+OK Distribution Centre post: claim 22.9 | data 22.879
+OK Contact Centre pre: claim 37.8 | data 37.814
+OK Contact Centre post: claim 33.6 | data 33.598
+   head office post 10.2
+OK store vol pre per yr: claim 738 | data 738.4
+OK store vol post per yr: claim 441 | data 440.8
+OK 287 estimate: claim 287 | data 287.377
+OK payhrs pre: claim 22.2 | data 22.24
+OK payhrs post: claim 6.6 | data 6.606
+OK other pre: claim 19.6 | data 19.567
+OK other post: claim 17.8 | data 17.822
+OK wf Pay: claim -8.4 | data -8.36
+OK wf Hours: claim -7.3 | data -7.274
+OK wf Personal: claim -1.4 | data -1.381
+OK wf Career: claim 1.6 | data 1.561
+OK wf Else: claim -1.9 | data -1.925
+OK career pre: claim 5.8 | data 5.843
+OK career post: claim 7.4 | data 7.404
+   store post reasons top: {'Career Progression': 167, 'Hours and Scheduling': 75, 'Pay': 74, 'Personal Circumstances': 70}
+   store pre reasons top: {'Pay': 257, 'Hours and Scheduling': 234, 'Career Progression': 129, 'Personal Circumstances': 99}
+OK Q3 2024 store: claim 41.0 | data 40.979
+OK Q3 2024 comp: claim 22.7 | data 22.721
+OK Q3 2025 store: claim 27.1 | data 27.076
+OK Q3 2025 comp: claim 28.6 | data 28.622
+OK Q3 2026 store: claim 21.0 | data 21.037
+OK Q3 2026 comp: claim 23.2 | data 23.188
+OK rate ratio: claim 0.62 | data 0.617
+   eNPS October 2024: store -11 comp -4 HO 33 CC -40
+     store q rota 2.91 pay 2.89 career 3.11
+   eNPS October 2025: store 7 comp -6 HO 33 CC -49
+     store q rota 3.84 pay 3.74 career 3.44
+   eNPS June 2026: store 8 comp -9 HO 15 CC -39
+     store q rota 3.89 pay 3.68 career 3.47
+OK CC pay share of exits post %: claim 23 | data 22.727
+   CC pay share all window 21.4
+OK vol leavers n: claim 2224 | data 2224
+OK first-yr share: claim 52.4 | data 52.383
+OK first-yr n: claim 1165 | data 1165
+OK <3m share: claim 23.4 | data 23.426
+OK cohort: claim 1920 | data 1920
+   cohort by source:
+                      n    fy   ret  share
+recruitment_source                        
+Careers Website     353  40.2  54.1   18.4
+Employee Referral   271  20.7  72.7   14.1
+Job Board           697  53.7  41.5   36.3
+Recruitment Agency  330  50.6  45.2   17.2
+Social Media        269  37.2  56.1   14.0
+OK JB fy: claim 53.7 | data 53.659
+OK Ref fy: claim 20.7 | data 20.664
+OK JB n: claim 697 | data 697
+OK Ref n: claim 271 | data 271
+OK ret ref: claim 72.7 | data 72.694
+OK ret jb: claim 41.5 | data 41.463
+OK age 18-24: claim 54.4 | data 54.411
+OK age 25-34: claim 29.0 | data 29.026
+OK 18-24 pre: claim 67.3 | data 67.255
+OK 18-24 post: claim 41.6 | data 41.59
+   age bands: {'18-24': np.float64(54.4), '25-34': np.float64(29.0), '35-44': np.float64(20.9), '45-54': np.float64(19.4), '55 and over': np.float64(21.3)}
+OK store fy share pre: claim 54.8 | data 54.821
+OK store fy share post: claim 53.0 | data 52.995
+OK stores fell at all: claim 50 | data 50.0
+OK improved>2: claim 49 | data 49.0
+OK limited: claim 11 | data 11.0
+OK thr5 improved: claim 47 | data 47.0
+OK median chg: claim -14.0 | data -13.991
+OK q1: claim -23.4 | data -23.446
+OK q3: claim -5.9 | data -5.896
+OK fmt avg Compact: claim -22.2 | data -22.229
+OK fmt avg Standard: claim -16.9 | data -16.888
+OK fmt avg Large Format: claim -15.9 | data -15.879
+   formats: {'Standard': 27, 'Large Format': 18, 'Compact': 15} limited by fmt {'Standard': 4, 'Compact': 4, 'Large Format': 3}
+OK lim oth pre: claim 14.6 | data 14.615
+OK lim oth post: claim 24.0 | data 24.007
+OK 9 top-right: claim 9 | data 9.0
+OK r ph: claim -0.74 | data -0.742
+OK r oth: claim -0.68 | data -0.684
+OK Doncaster chg: claim 18.9 | data 18.925
+OK Kingston: claim 16.8 | data 16.762
+   team 8: pre 36.4 post 18.8 chg -17.6 n_lim 0 top10 0
+   team 10: pre 44.1 post 35.4 chg -8.8 n_lim 4 top10 5
+   team 11: pre 45.1 post 26.0 chg -19.1 n_lim 1 top10 2
+   team 12: pre 41.6 post 22.2 chg -19.4 n_lim 2 top10 1
+   team 13: pre 39.5 post 21.1 chg -18.4 n_lim 2 top10 1
+   team 5442: pre 44.3 post 22.5 chg -21.8 n_lim 2 top10 1
+   job titles w/ 'Store Manager': ['Deputy Store Manager', 'Store Manager']
+OK mgrs limited: claim 1.8 | data 1.818
+OK mgrs other: claim 1.4 | data 1.388
+OK Large: claim -15.9 | data -15.879
+   midlands exact chg -8.753
+   mgrs limited exact 1.818 other 1.388
+   store-waves <10: 15 of 179
+OK n test: claim 107 | data 107.0
+OK r: claim -0.44 | data -0.444
+   quartiles pooled: [42.0, 36.5, 30.3, 18.2]
+OK change r: claim -0.08 | data -0.077
+OK n stores: claim 50 | data 50.0
+   June wave months available: 3
+OK median ttf: claim 21 | data 21.0
+   ttf by family: {'Store Operations': 19.0, 'Logistics': 25.0, 'Customer Service': 27.0, 'Support Functions': 29.0, 'Commercial': 38.0, 'Technology': 62.0}
+   ttf by source: {'Careers Website': 21.0, 'Employee Referral': 21.0, 'Job Board': 21.0, 'Recruitment Agency': 23.0, 'Social Media': 19.0}
+   acceptance: {'Careers Website': 79.5, 'Employee Referral': 91.9, 'Job Board': 78.6, 'Recruitment Agency': 81.1, 'Social Media': 80.4}
+OK other combined acc: claim 79.6 | data 79.576
+OK store req chg %: claim -39 | data -39.224
+OK comp req chg %: claim -13 | data -13.388
+OK company abs: claim 2.71 | data 2.713
+   abs Store: 2.34
+   abs Distribution Centre: 3.92
+   abs Contact Centre: 3.85
+   abs Head Office: 1.17
+OK DC Day: claim 2.78 | data 2.782
+OK DC Night: claim 5.8 | data 5.803
+OK Q1: claim 3.33 | data 3.332
+OK Q3: claim 2.28 | data 2.28
+   by quarter: {1: np.float64(3.33), 2: np.float64(2.44), 3: np.float64(2.28), 4: np.float64(2.87)}
+   Q1 by year: {2024: np.float64(3.31), 2025: np.float64(3.67), 2026: np.float64(3.04)}
+OK long-term share: claim 41.4 | data 41.381
+   reasons: {'Musculoskeletal': 27.9, 'Mental Health': 23.9, 'Minor Illness': 15.2, 'Respiratory': 11.6, 'Other': 10.1, 'Injury': 8.2, 'Gastrointestinal': 3.2}
+OK abs Store pre: claim 2.55 | data 2.546
+OK abs Store post: claim 2.19 | data 2.19
+OK abs Distribution Centre pre: claim 4.19 | data 4.191
+OK abs Distribution Centre post: claim 3.82 | data 3.825
+OK abs Contact Centre pre: claim 4.09 | data 4.091
+OK abs Contact Centre post: claim 3.67 | data 3.671
+   2024 quarters: {1: np.float64(3.31), 2: np.float64(2.63), 3: np.float64(2.46), 4: np.float64(2.67)}
+   2025 quarters: {1: np.float64(3.67), 2: np.float64(2.34), 3: np.float64(2.41), 4: np.float64(3.06)}
+   2026 quarters: {1: np.float64(3.04), 2: np.float64(2.36), 3: np.float64(1.98), 4: np.float64(0.0)}
+OK n: claim 2793 | data 2793.0
+OK men: claim 1306 | data 1306.0
+OK women: claim 1487 | data 1487.0
+OK med M: claim 14.19 | data 14.19
+OK med F: claim 13.3 | data 13.3
+OK median gap: claim 6.3 | data 6.272
+OK mean gap: claim 4.3 | data 4.334
+   G1: n 1388 women 65% median gap 0.1
+   G2: n 808 women 37% median gap -0.1
+   G3: n 292 women 49% median gap -0.2
+   G4: n 129 women 59% median gap 3.8
+   G5: n 140 women 41% median gap 1.3
+   G6: n 29 women 28% median gap -0.1
+   G7: n 6 women 33% median gap 1.8
+   G8: n 1 women 100% median gap nan
+   G4 tenure months median M 49.0 F 62.0
+   Distribution Centre male share 81%
+   Store male share 37%
+   Contact Centre male share 34%
+   Head Office male share 51%
+   Day male 44% mean rate 14.89 n 2588
+   Night male 82% mean rate 14.59 n 205
+   DC day vs night median rate 14.32 14.33
+OK weekly base Mar25: claim 607144 | data 607143.61
+OK extra pay: claim 527000 | data 527243.511
+OK hours diff: claim 0.98 | data 0.983
+OK n jul: claim 1805 | data 1805.0
+OK rate jul: claim 13.45 | data 13.449
+OK extra hours cost: claim 1240000 | data 1240332.254
+OK rise store same job: claim 8.54 | data 8.539
+OK rise DC+CC same job: claim 6.87 | data 6.869
+OK premium pts: claim 1.67 | data 1.669
+OK avoided: claim 287 | data 287.377
+OK break-even: claim 1835 | data 1834.678
+OK break-even hrs: claim 6151 | data 6150.731
+OK saving @3000: claim 862130 | data 862129.546
+OK net pay: claim 334886 | data 334886.035
+OK net hours: claim -905446 | data -905446.218
+OK break-even 50%: claim 3669 | data 3669.357
+   store min rate 2025-04-30: 12.6 G1 median 12.75 vs NLW 12.21 -> 3.2%
+   store min rate 2026-04-30: 13.1 G1 median 13.25 vs NLW 12.71 -> 3.1%
+   store min rate 2025-07-31: 12.6 G1 median 12.75 vs NLW 12.21 -> 3.2%
+   turnover by rating: {'Developing': np.float64(21.5), 'Good': np.float64(19.3), 'Not Yet Rated': np.float64(58.7), 'Outstanding': np.float64(17.1), 'Strong': np.float64(18.5)}
+avoided 287.38  extra pay 527,244  extra hours 1,240,332
+share 100%: credited 287.4  break-even 1,835  with hours 6,151  saving@3000 862,130  net pay 334,886  net with hours -905,446
+share 75%: credited 215.5  break-even 2,446  with hours 8,201  saving@3000 646,597  net pay 119,354  net with hours -1,120,979
+share 50%: credited 143.7  break-even 3,669  with hours 12,301  saving@3000 431,065  net pay -96,179  net with hours -1,336,511

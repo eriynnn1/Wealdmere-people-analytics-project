@@ -1,0 +1,147 @@
+{
+ "name": "Wealdmere Periwinkle",
+ "dataColors": [
+  "#3346A6",
+  "#9AA1B9",
+  "#B8862B",
+  "#6F7FD0",
+  "#2B8C83",
+  "#8E5BA6",
+  "#C9A25A",
+  "#4B5578"
+ ],
+ "background": "#FFFFFF",
+ "foreground": "#1C2340",
+ "tableAccent": "#3346A6",
+ "good": "#3346A6",
+ "neutral": "#D9A441",
+ "bad": "#B8862B",
+ "maximum": "#3346A6",
+ "center": "#F3E6C8",
+ "minimum": "#F7ECE6",
+ "null": "#E6E0D6",
+ "textClasses": {
+  "callout": {
+   "color": "#1C2340",
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 26
+  },
+  "title": {
+   "color": "#1C2340",
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 12
+  },
+  "header": {
+   "color": "#1C2340",
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 11
+  },
+  "label": {
+   "color": "#5F6685",
+   "fontFace": "Segoe UI",
+   "fontSize": 9
+  }
+ },
+ "visualStyles": {
+  "*": {
+   "*": {
+    "background": [
+     {
+      "show": false
+     }
+    ],
+    "border": [
+     {
+      "show": false
+     }
+    ],
+    "dropShadow": [
+     {
+      "show": false
+     }
+    ],
+    "title": [
+     {
+      "fontColor": {
+       "solid": {
+        "color": "#1C2340"
+       }
+      },
+      "fontFamily": "Segoe UI Semibold",
+      "fontSize": 11,
+      "titleWrap": true
+     }
+    ],
+    "subTitle": [
+     {
+      "fontColor": {
+       "solid": {
+        "color": "#5F6685"
+       }
+      },
+      "fontFamily": "Segoe UI",
+      "fontSize": 8.5
+     }
+    ],
+    "valueAxis": [
+     {
+      "labelColor": {
+       "solid": {
+        "color": "#5F6685"
+       }
+      },
+      "fontSize": 8,
+      "gridlineStyle": "dotted",
+      "gridlineColor": {
+       "solid": {
+        "color": "#D9D2C4"
+       }
+      },
+      "showAxisTitle": false
+     }
+    ],
+    "categoryAxis": [
+     {
+      "labelColor": {
+       "solid": {
+        "color": "#1C2340"
+       }
+      },
+      "fontSize": 8.5,
+      "showAxisTitle": false
+     }
+    ],
+    "legend": [
+     {
+      "labelColor": {
+       "solid": {
+        "color": "#5F6685"
+       }
+      },
+      "fontSize": 8,
+      "position": "Top"
+     }
+    ],
+    "labels": [
+     {
+      "color": {
+       "solid": {
+        "color": "#1C2340"
+       }
+      },
+      "fontSize": 8.5
+     }
+    ]
+   }
+  },
+  "page": {
+   "*": {
+    "background": [
+     {
+      "transparency": 0
+     }
+    ]
+   }
+  }
+ }
+}

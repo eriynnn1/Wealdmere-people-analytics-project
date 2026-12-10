@@ -1,0 +1,6 @@
+expression DataFolder = "C:\Wealdmere\data" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 6ce224f6-75d2-4bfb-8eaf-63a015c451a0
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation

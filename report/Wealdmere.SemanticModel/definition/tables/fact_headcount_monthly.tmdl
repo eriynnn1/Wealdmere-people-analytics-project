@@ -1,0 +1,161 @@
+table fact_headcount_monthly
+	lineageTag: 26d38600-88ad-43b0-9d28-30b0f2ed9b29
+
+	column snapshot_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 50801f19-b95c-4f76-9829-62a13f46d4e3
+		summarizeBy: none
+		sourceColumn: snapshot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 55c48ce5-9f48-49ea-9018-3e96feb28ac1
+		summarizeBy: none
+		sourceColumn: month_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fcbf4d0-9b0f-4c5f-ba54-2f321962c2cf
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dee386f-22b0-4b6f-9096-9abe8f405c16
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6953632b-a0e6-42bf-a7a7-39f929d401ec
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift
+		dataType: string
+		lineageTag: b159e2a4-a7ad-415d-8af9-1b63f7c7e955
+		summarizeBy: none
+		sourceColumn: shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 67474578-225b-4b12-add2-9b62035d568b
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_months
+		dataType: int64
+		formatString: 0
+		lineageTag: ddd812c0-f1b7-47ff-b534-cddf67276800
+		summarizeBy: none
+		sourceColumn: tenure_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column contracted_hours_per_week
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2b5debbf-6d01-4a96-960d-914209c21abb
+		summarizeBy: none
+		sourceColumn: contracted_hours_per_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column fte
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5125d65e-8661-408b-bf3c-86fbbb815a5f
+		summarizeBy: none
+		sourceColumn: fte
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_salary_fte
+		dataType: int64
+		formatString: \£#,0
+		lineageTag: f615e297-4311-43a0-bfc9-50f94735845a
+		summarizeBy: none
+		sourceColumn: base_salary_fte
+
+		annotation SummarizationSetBy = Automatic
+
+	column hourly_rate
+		dataType: double
+		formatString: \£#,0.00
+		lineageTag: d6bcaf48-2439-46a8-9d6e-84a23f7db00c
+		summarizeBy: none
+		sourceColumn: hourly_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column headcount_flag
+		dataType: boolean
+		lineageTag: b0a8ffc5-5a4a-41e7-9d4e-d7b6f95d9dc4
+		summarizeBy: none
+		sourceColumn: headcount_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_working_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: e217c29c-6ac3-4f1c-a8ba-451a127d4645
+		summarizeBy: none
+		sourceColumn: available_working_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column performance_rating
+		dataType: string
+		lineageTag: dede543f-ba5b-4aa3-a022-099409635e19
+		summarizeBy: none
+		sourceColumn: performance_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: df5a3c62-b43d-4328-82d0-b2fdcd1f6e59
+		summarizeBy: none
+		sourceColumn: manager_employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_vol_leave_row = NOT ISBLANK ( RELATED ( dim_employee[termination_date] ) ) && [month_end_date] = EOMONTH ( RELATED ( dim_employee[termination_date] ), 0 ) && RELATED ( dim_employee[leaver_type] ) = "Voluntary"
+		dataType: boolean
+		lineageTag: df752b41-7dcd-4899-88f3-2e7c23456a2c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_headcount_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_headcount_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"snapshot_id", Int64.Type}, {"month_end_date", type date}, {"employee_id", Int64.Type}, {"location_id", Int64.Type}, {"job_id", Int64.Type}, {"shift", type text}, {"age_band", type text}, {"tenure_months", Int64.Type}, {"contracted_hours_per_week", type number}, {"fte", type number}, {"base_salary_fte", Int64.Type}, {"hourly_rate", type number}, {"headcount_flag", type logical}, {"available_working_days", type number}, {"performance_rating", type text}, {"manager_employee_id", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

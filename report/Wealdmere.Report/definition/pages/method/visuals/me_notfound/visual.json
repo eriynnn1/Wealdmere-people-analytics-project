@@ -1,0 +1,177 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "me_notfound",
+ "position": {
+  "x": 942,
+  "y": 298,
+  "z": 1300,
+  "height": 164,
+  "width": 310,
+  "tabOrder": 1300
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Store eNPS change vs turnover change, Oct 2024 to Oct 2025: r = -0.08 (50 stores).",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Time to fill by source: medians 19 to 23 days.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Pay gaps inside G1 to G3: all within 0.2%.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Reset effect on how early people leave: store first-year share 54.8% before, 53.0% after.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Reset effect on sickness: no sign of one; stores and comparison sites fell by similar amounts.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Turnover by performance rating: 17% to 22% for every rated group.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Store format: the 11 limited stores are spread across all three formats.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "8.5pt",
+           "color": "#1C2340"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

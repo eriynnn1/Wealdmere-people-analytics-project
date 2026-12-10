@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F4FC"/><stop offset=".55" stop-color="#E9EBF9"/><stop offset="1" stop-color="#DDE1F6"/></linearGradient><linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3346A6" stop-opacity="0"/><stop offset=".6" stop-color="#3346A6" stop-opacity=".16"/><stop offset="1" stop-color="#B8862B" stop-opacity=".22"/></linearGradient><linearGradient id="rule" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3346A6"/><stop offset=".7" stop-color="#B8862B" stop-opacity=".6"/><stop offset="1" stop-color="#B8862B" stop-opacity="0"/></linearGradient><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2A3270" flood-opacity=".08"/></filter></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<path d="M520 720 C 760 600, 980 690, 1280 520 L1280 720 Z" fill="url(#wave)"/>
+<path d="M640 720 C 860 640, 1060 700, 1280 610" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2"/>
+<path d="M900 0 C 1040 80, 1150 40, 1280 120 L1280 0 Z" fill="url(#wave)" opacity=".6"/>
+<rect x="10" y="10" width="184" height="700" rx="16" fill="#FFFFFF" fill-opacity=".72" stroke="#FFFFFF"/>
+<circle cx="38" cy="44" r="15" fill="#1D2557"/>
+<path d="M30 51 L34 38 L38 47 L42 38 L46 51" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62" y="41" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="13.5" fill="#1C2340" letter-spacing="1.4">WEALDMERE</text>
+<text x="62" y="56" font-family="Segoe UI, sans-serif" font-size="9" fill="#5F6685">People review, 2024 to 2026</text>
+<text x="24" y="112" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8" fill="#5F6685" letter-spacing="1.6">REPORT PAGES</text>
+<rect x="24" y="118" width="156" height="1" fill="#E1E4F2"/>
+<rect x="16" y="204" width="172" height="30" rx="8" fill="#3346A6"/>
+<rect x="16" y="212" width="3" height="14" rx="1.5" fill="#B8862B"/>
+<rect x="24" y="604" width="156" height="1" fill="#E1E4F2"/>
+<text x="24" y="624" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8" fill="#8F6A1E" letter-spacing="1.2">SYNTHETIC DATA</text>
+<text x="24" y="638" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#5F6685">DataDNA 2026</text>
+<text x="24" y="651" font-family="Segoe UI, sans-serif" font-size="8.5" fill="#5F6685">challenge. Fictional retailer.</text>
+<text x="24" y="688" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#1D2557">Jiayu Yan</text>
+<text x="24" y="700" font-family="Segoe UI, sans-serif" font-size="7.5" fill="#5F6685">People analytics, Power BI</text>
+<text x="218" y="24" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8.5" fill="#3346A6" letter-spacing="1.5">03 · THE UNEVEN RECOVERY</text>
+<rect x="218" y="96" width="1042" height="2" fill="url(#rule)"/>
+<rect x="218.0" y="106" width="251.5" height="104" rx="12" fill="#FFFFFF" stroke="#E1E4F2" stroke-width="1" filter="url(#sh)"/>
+<rect x="232.0" y="118" width="16" height="16" rx="5" fill="#3346A6" fill-opacity=".14"/><path d="M235.0 130 L239.0 125 L242.0 128 L246.0 122" fill="none" stroke="#3346A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254.0" y="130" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8.5" letter-spacing="1.3" fill="#5F6685">MATERIAL IMPROVEMENT</text>
+<rect x="481.5" y="106" width="251.5" height="104" rx="12" fill="#FFFFFF" stroke="#E1E4F2" stroke-width="1" filter="url(#sh)"/>
+<rect x="495.5" y="118" width="16" height="16" rx="5" fill="#3346A6" fill-opacity=".14"/><path d="M498.5 130 L502.5 125 L505.5 128 L509.5 122" fill="none" stroke="#3346A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="517.5" y="130" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8.5" letter-spacing="1.3" fill="#5F6685">MEDIAN STORE CHANGE</text>
+<rect x="745.0" y="106" width="251.5" height="104" rx="12" fill="#FFFFFF" stroke="#B8862B" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="759.0" y="118" width="16" height="16" rx="5" fill="#B8862B" fill-opacity=".14"/><path d="M762.0 130 L766.0 125 L769.0 128 L773.0 122" fill="none" stroke="#B8862B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="781.0" y="130" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8.5" letter-spacing="1.3" fill="#8F6A1E">LIMITED OR NO IMPROVEMENT</text>
+<rect x="1008.5" y="106" width="251.5" height="104" rx="12" fill="#FFFFFF" stroke="#E1E4F2" stroke-width="1" filter="url(#sh)"/>
+<rect x="1022.5" y="118" width="16" height="16" rx="5" fill="#3346A6" fill-opacity=".14"/><path d="M1025.5 130 L1029.5 125 L1032.5 128 L1036.5 122" fill="none" stroke="#3346A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1044.5" y="130" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8.5" letter-spacing="1.3" fill="#5F6685">COMPACT STORES</text>
+<rect x="218" y="222" width="470" height="474" rx="12" fill="#FFFFFF" stroke="#E1E4F2" stroke-width="1" filter="url(#sh)"/>
+<rect x="700" y="222" width="560" height="320" rx="12" fill="#FFFFFF" stroke="#E1E4F2" stroke-width="1" filter="url(#sh)"/>
+<rect x="700" y="554" width="560" height="142" rx="12" fill="#F7F1E3" stroke="#F3E6C8"/>
+<text x="718" y="578" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="8.5" letter-spacing="1.3" fill="#8F6A1E">THE 11 STORES WITH LIMITED OR NO IMPROVEMENT</text>
+<text x="218" y="713" font-family="Segoe UI, sans-serif" font-style="italic" font-size="8" fill="#5F6685">Based on 94,223 colleague-months, 64 sites, 33 month-ends and 5,492 colleagues</text>
+<text x="1260" y="713" text-anchor="end" font-family="Segoe UI Semibold, Segoe UI, sans-serif" font-size="9" fill="#1C2340">Synthetic data, DataDNA 2026 challenge.</text>
+</svg>

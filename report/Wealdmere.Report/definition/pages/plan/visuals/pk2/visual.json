@@ -1,0 +1,285 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "pk2",
+ "position": {
+  "x": 968.6666666666666,
+  "y": 152,
+  "z": 2200,
+  "height": 34,
+  "width": 116.66666666666666,
+  "tabOrder": 2200
+ },
+ "visual": {
+  "visualType": "cardVisual",
+  "query": {
+   "queryState": {
+    "Data": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "_Measures"
+          }
+         },
+         "Property": "Net Pay Text"
+        }
+       },
+       "queryRef": "_Measures.Net Pay Text",
+       "nativeQueryRef": "Net Pay Text"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "layout": [
+    {
+     "properties": {
+      "columnCount": {
+       "expr": {
+        "Literal": {
+         "Value": "1L"
+        }
+       }
+      },
+      "rowCount": {
+       "expr": {
+        "Literal": {
+         "Value": "1L"
+        }
+       }
+      },
+      "cellPadding": {
+       "expr": {
+        "Literal": {
+         "Value": "0L"
+        }
+       }
+      },
+      "alignment": {
+       "expr": {
+        "Literal": {
+         "Value": "'left'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "value": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "17D"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'Segoe UI Semibold'"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#3346A6'"
+          }
+         }
+        }
+       }
+      },
+      "horizontalAlignment": {
+       "expr": {
+        "Literal": {
+         "Value": "'left'"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ],
+   "label": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ],
+   "divider": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ],
+   "outline": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ],
+   "accentBar": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ],
+   "fillCustom": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ],
+   "padding": [
+    {
+     "properties": {
+      "paddingIndividual": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "paddingUniform": {
+       "expr": {
+        "Literal": {
+         "Value": "0L"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

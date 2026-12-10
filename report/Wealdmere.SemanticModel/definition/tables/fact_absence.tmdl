@@ -1,0 +1,109 @@
+table fact_absence
+	lineageTag: de0d0b2c-9071-4d45-bb6e-7f6edad3f526
+
+	column absence_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0155df87-1a84-4f35-b847-6648c344dbba
+		summarizeBy: none
+		sourceColumn: absence_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 19004a48-e7c8-4acb-960b-e789cc53beb0
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 10ab514b-328e-4bb2-b507-ea6b0af5066a
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift
+		dataType: string
+		lineageTag: 770ba519-e95c-4e87-9603-e554e5e169da
+		summarizeBy: none
+		sourceColumn: shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c6004cf4-686d-4b3e-b79a-cf47b12f86ea
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 74e53ae8-fed7-4901-bf5c-9b7612d0ea84
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_working_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 47bc8ef6-3d68-4e1c-887a-7ed2d98bf4dd
+		summarizeBy: none
+		sourceColumn: duration_working_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column working_days_lost
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7d28bbf4-06ee-46af-825c-fc3a2613668a
+		summarizeBy: none
+		sourceColumn: working_days_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column absence_reason
+		dataType: string
+		lineageTag: cc383d23-482b-4e37-a90c-d80b2df8ca9a
+		summarizeBy: none
+		sourceColumn: absence_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_long_term
+		dataType: boolean
+		lineageTag: aa2a51a3-725c-49d1-b4ae-9bdc275fdb20
+		summarizeBy: none
+		sourceColumn: is_long_term
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_open
+		dataType: boolean
+		lineageTag: b708ab82-04e6-4a51-ae5e-b823aeef1d78
+		summarizeBy: none
+		sourceColumn: is_open
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_absence = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_absence.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"absence_id", Int64.Type}, {"employee_id", Int64.Type}, {"location_id", Int64.Type}, {"shift", type text}, {"start_date", type date}, {"end_date", type date}, {"duration_working_days", Int64.Type}, {"working_days_lost", type number}, {"absence_reason", type text}, {"is_long_term", type logical}, {"is_open", type logical}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

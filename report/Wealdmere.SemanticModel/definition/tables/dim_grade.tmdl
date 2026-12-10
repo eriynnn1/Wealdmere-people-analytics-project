@@ -1,0 +1,111 @@
+table dim_grade
+	lineageTag: fc36a330-5753-4123-a32a-4012e548f5cf
+
+	column grade_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e43f3fda-163d-4d21-90d6-cd4d33821a85
+		summarizeBy: none
+		sourceColumn: grade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_code
+		dataType: string
+		lineageTag: 429d8996-ca3f-40da-8a1b-e7eae4f8e932
+		summarizeBy: none
+		sourceColumn: grade_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_name
+		dataType: string
+		lineageTag: 7b2748f7-6822-45e6-8848-989e23a412c5
+		summarizeBy: none
+		sourceColumn: level_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_min_2023_24
+		dataType: int64
+		formatString: 0
+		lineageTag: af9c3e5d-4e1a-479e-8a78-73e9463e1b7a
+		summarizeBy: none
+		sourceColumn: band_min_2023_24
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_max_2023_24
+		dataType: int64
+		formatString: 0
+		lineageTag: eb722cb4-4a87-47ae-9340-a341bb90d0eb
+		summarizeBy: none
+		sourceColumn: band_max_2023_24
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_min_2024_25
+		dataType: int64
+		formatString: 0
+		lineageTag: 97ed0df4-86ad-44b1-8bef-2b0f59ee5186
+		summarizeBy: none
+		sourceColumn: band_min_2024_25
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_max_2024_25
+		dataType: int64
+		formatString: 0
+		lineageTag: a65a9002-8e55-44d4-8c54-5b3091a8214b
+		summarizeBy: none
+		sourceColumn: band_max_2024_25
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_min_2025_26
+		dataType: int64
+		formatString: 0
+		lineageTag: 8798cbf2-7519-4d7f-8b9f-cd426db643f8
+		summarizeBy: none
+		sourceColumn: band_min_2025_26
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_max_2025_26
+		dataType: int64
+		formatString: 0
+		lineageTag: b326d0be-743b-4cf9-a4f7-ce536a77e1ce
+		summarizeBy: none
+		sourceColumn: band_max_2025_26
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_min_2026_27
+		dataType: int64
+		formatString: 0
+		lineageTag: 566a9d09-2642-4099-991c-ff73958defb1
+		summarizeBy: none
+		sourceColumn: band_min_2026_27
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_max_2026_27
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e028dcb-ff01-4a96-a123-100ed99ae4c4
+		summarizeBy: none
+		sourceColumn: band_max_2026_27
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_grade = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_grade.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"grade_id", Int64.Type}, {"grade_code", type text}, {"level_name", type text}, {"band_min_2023_24", Int64.Type}, {"band_max_2023_24", Int64.Type}, {"band_min_2024_25", Int64.Type}, {"band_max_2024_25", Int64.Type}, {"band_min_2025_26", Int64.Type}, {"band_max_2025_26", Int64.Type}, {"band_min_2026_27", Int64.Type}, {"band_max_2026_27", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

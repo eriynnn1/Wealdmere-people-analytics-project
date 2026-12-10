@@ -1,0 +1,105 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "pg_verdict",
+ "position": {
+  "x": 230,
+  "y": 592,
+  "z": 2700,
+  "height": 96,
+  "width": 592,
+  "tabOrder": 2700
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Women hold most G1 store roles, while G2 is mostly warehouse work at the distribution centres, where 81% of staff are men. Give women the male grade mix and both gaps vanish: the median goes from 6.3% to -0.1%, the mean from 4.3% to 0.1%. Inside each grade pay is already close to equal, so the next step is to review access to higher-paid grades, internal progression and any barriers to entry.",
+          "textStyle": {
+           "fontFamily": "Segoe UI",
+           "fontSize": "9.5pt",
+           "color": "#FFFFFF"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dropShadow": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

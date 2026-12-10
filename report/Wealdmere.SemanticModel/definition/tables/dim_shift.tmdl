@@ -1,0 +1,18 @@
+table dim_shift
+	lineageTag: 8f9fe5c0-83b3-47bc-9c57-876eabf03ec4
+
+	column 'shift'
+		dataType: string
+		lineageTag: c814853d-c4a6-4678-9ce7-9d2861428fe2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [shift]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_shift = calculated
+		mode: import
+		source =
+				DATATABLE ( "shift", STRING, { { "Day" }, { "Night" } } )
+
+	annotation PBI_Id = 3be4aae58d414636a01c7cddf795b2e6

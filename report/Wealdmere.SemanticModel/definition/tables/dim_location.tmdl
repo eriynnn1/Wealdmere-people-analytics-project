@@ -1,0 +1,103 @@
+table dim_location
+	lineageTag: f54c4a93-023c-418d-babe-4d95c89d39e0
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a32324d-3843-4edd-a028-76027d71abc4
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_code
+		dataType: string
+		lineageTag: f3ae3cb5-804c-4c64-ae82-06e86a299f2a
+		summarizeBy: none
+		sourceColumn: site_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: dec23256-29ea-484e-a037-6a8683f8a140
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_type
+		dataType: string
+		lineageTag: a6bc650d-cad7-404b-971d-76f012e3120a
+		summarizeBy: none
+		sourceColumn: site_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: ce1afa11-1ef5-468f-b3f0-55ac899fc80a
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_format
+		dataType: string
+		lineageTag: 866d63db-7c0b-4c36-9e8d-4e7f5e4f5d87
+		summarizeBy: none
+		sourceColumn: store_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_headcount
+		dataType: int64
+		formatString: 0
+		lineageTag: bbed957c-4b37-47a0-b2e5-36936cb0df9f
+		summarizeBy: none
+		sourceColumn: planned_headcount
+
+		annotation SummarizationSetBy = Automatic
+
+	column opened_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d3070a73-fc3b-42bc-a7f7-c0c77cc521cb
+		summarizeBy: none
+		sourceColumn: opened_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_manager_id = VAR loc = [location_id] VAR t = ADDCOLUMNS ( DISTINCT ( SELECTCOLUMNS ( FILTER ( dim_employee, dim_employee[location_id] = loc && NOT ISBLANK ( dim_employee[area_manager_id] ) ), "am", dim_employee[area_manager_id] ) ), "n", VAR a = [am] RETURN COUNTROWS ( FILTER ( dim_employee, dim_employee[location_id] = loc && dim_employee[area_manager_id] = a ) ) ) RETURN IF ( [site_type] = "Store", MAXX ( TOPN ( 1, t, [n], DESC ), [am] ) )
+		dataType: int64
+		formatString: 0
+		lineageTag: cdb98106-7918-490a-a18a-d9ddb73ed611
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_team = SWITCH ( [area_manager_id], 8, "Scotland & NE", 10, "Midlands", 11, "East & Wales", 12, "London & SE", 13, "South & SW", 5442, "Yorks & NW", BLANK () )
+		dataType: string
+		lineageTag: e0aad4cb-3825-4ec2-b62e-2ae6a5e1fb46
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column reset_group = SWITCH ( [site_type], "Store", "Stores (reset)", "Distribution Centre", "DC and contact centre", "Contact Centre", "DC and contact centre", "Head Office" )
+		dataType: string
+		lineageTag: 5cca82fd-1542-4a09-8d38-802be790dac7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_location.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"location_id", Int64.Type}, {"site_code", type text}, {"site_name", type text}, {"site_type", type text}, {"region", type text}, {"store_format", type text}, {"planned_headcount", Int64.Type}, {"opened_date", type date}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

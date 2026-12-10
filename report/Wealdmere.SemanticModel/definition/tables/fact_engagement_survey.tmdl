@@ -1,0 +1,120 @@
+table fact_engagement_survey
+	lineageTag: fb48ae90-268d-4f28-8cd5-26a714fe7fb9
+
+	column response_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e138ad9-a5ed-4e12-a9d4-ce11232019e6
+		summarizeBy: none
+		sourceColumn: response_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column survey_wave
+		dataType: string
+		lineageTag: b51a4060-bf00-418e-b2ab-6119367cbd12
+		summarizeBy: none
+		sourceColumn: survey_wave
+		sortByColumn: wave_close_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column wave_close_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 62c2a032-c964-46b9-aaf3-75117e004cf0
+		summarizeBy: none
+		sourceColumn: wave_close_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 83addc9a-7fd1-4972-99dc-fc67c77ec12f
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column survey_group
+		dataType: string
+		lineageTag: cfa8cd60-0a8c-4bb9-b55c-ed030ef44978
+		summarizeBy: none
+		sourceColumn: survey_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_band
+		dataType: string
+		lineageTag: 2c9656fe-f6fc-4da6-8060-4a9339240d01
+		summarizeBy: none
+		sourceColumn: tenure_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column enps_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 787f5496-dbb0-41b5-80f1-5098b231a0b5
+		summarizeBy: none
+		sourceColumn: enps_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column q_rota_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 09cede62-843b-4ad7-8d4c-728ab5aabee8
+		summarizeBy: none
+		sourceColumn: q_rota_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column q_fair_pay
+		dataType: int64
+		formatString: 0
+		lineageTag: 07ca974a-0ec3-4513-bb58-7d30827a0b36
+		summarizeBy: none
+		sourceColumn: q_fair_pay
+
+		annotation SummarizationSetBy = Automatic
+
+	column q_career
+		dataType: int64
+		formatString: 0
+		lineageTag: e9d4f50b-f8df-4bcb-9aeb-299802b74f33
+		summarizeBy: none
+		sourceColumn: q_career
+
+		annotation SummarizationSetBy = Automatic
+
+	column q_manager
+		dataType: int64
+		formatString: 0
+		lineageTag: 09f98bd0-90d4-417b-8c7f-12f170a2716e
+		summarizeBy: none
+		sourceColumn: q_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column q_wellbeing
+		dataType: int64
+		formatString: 0
+		lineageTag: 157a73ab-be16-4f3d-b4f5-d65d55ce8675
+		summarizeBy: none
+		sourceColumn: q_wellbeing
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_engagement_survey = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_engagement_survey.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"response_id", Int64.Type}, {"survey_wave", type text}, {"wave_close_date", type date}, {"location_id", Int64.Type}, {"survey_group", type text}, {"tenure_band", type text}, {"enps_score", Int64.Type}, {"q_rota_hours", Int64.Type}, {"q_fair_pay", Int64.Type}, {"q_career", Int64.Type}, {"q_manager", Int64.Type}, {"q_wellbeing", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

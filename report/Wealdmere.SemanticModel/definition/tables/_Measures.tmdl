@@ -1,0 +1,699 @@
+table _Measures
+	lineageTag: 1eda82c9-a450-4aee-8f9b-ce4240d2e9db
+
+	measure 'Vol Leavers' =
+			CALCULATE (
+			    COUNTROWS ( fact_headcount_monthly ),
+			    FILTER (
+			        fact_headcount_monthly,
+			        fact_headcount_monthly[month_end_date]
+			            = EOMONTH ( RELATED ( dim_employee[termination_date] ), 0 )
+			    ),
+			    dim_employee[leaver_type] = "Voluntary"
+			)
+		formatString: #,0
+		displayFolder: Turnover
+		lineageTag: 9a5f273a-f245-4e30-8fce-709055191aeb
+
+	measure 'Month End Headcount Rows' = CALCULATE ( COUNTROWS ( fact_headcount_monthly ), fact_headcount_monthly[headcount_flag] = TRUE () )
+		formatString: #,0
+		displayFolder: Turnover
+		lineageTag: 5abe66b5-b053-4872-828c-b89bf9091d5f
+
+	measure 'Vol Turnover' = DIVIDE ( [Vol Leavers], [Month End Headcount Rows] ) * 12
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: f68a4517-518d-4a2f-9e8a-238cf964b4c2
+
+	measure 'Avg Month-End Headcount' = DIVIDE ( [Month End Headcount Rows], CALCULATE ( DISTINCTCOUNT ( fact_headcount_monthly[month_end_date] ), fact_headcount_monthly[headcount_flag] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Turnover
+		lineageTag: 2542da6b-7dfa-40b2-8acc-b9beab07cc72
+
+	measure 'Vol Turnover Pre' = CALCULATE ( [Vol Turnover], dim_date[reset_period] = "Pre-Reset" )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: 38561592-b257-438f-949e-88f0f00d3be8
+
+	measure 'Vol Turnover Post' = CALCULATE ( [Vol Turnover], dim_date[reset_period] = "Post-Reset" )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: af7ca14a-3e1a-4578-b8c3-69a4bc268ec4
+
+	measure 'Turnover Change pts' = IF ( NOT ISBLANK ( [Vol Turnover Pre] ), ( [Vol Turnover Post] - [Vol Turnover Pre] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Turnover
+		lineageTag: b0462adc-c22a-4a2d-8e79-50f2597f70f0
+
+	measure 'Store Turnover' = CALCULATE ( [Vol Turnover], dim_location[site_type] = "Store" )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: 3d0d281b-c07e-4f8e-97dd-22d855cb3fe1
+
+	measure 'DC and CC Turnover' = CALCULATE ( [Vol Turnover], dim_location[site_type] IN { "Distribution Centre", "Contact Centre" } )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: 0eaa9a8d-7b1c-456d-b3db-0a661367af37
+
+	measure 'Store Pre' = CALCULATE ( [Vol Turnover Pre], dim_location[site_type] = "Store" )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: b8adb6ca-db6f-4ad3-a751-c521e8bf61b3
+
+	measure 'Store Post' = CALCULATE ( [Vol Turnover Post], dim_location[site_type] = "Store" )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: d8ffd2db-b832-4fcf-949a-4af692077da7
+
+	measure 'Comparison Pre' = CALCULATE ( [Vol Turnover Pre], dim_location[site_type] IN { "Distribution Centre", "Contact Centre" } )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: 9851e0aa-29a5-48d4-82f4-e7fa5f94d4e8
+
+	measure 'Comparison Post' = CALCULATE ( [Vol Turnover Post], dim_location[site_type] IN { "Distribution Centre", "Contact Centre" } )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: e81d762b-52eb-4606-83e9-37bbc5e8e4f6
+
+	measure 'Reset Effect pts' = ( ( [Store Post] - [Store Pre] ) - ( [Comparison Post] - [Comparison Pre] ) ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Turnover
+		lineageTag: 9f6686f7-ff20-4f01-8804-e175f0e0873a
+
+	measure 'Resignations Avoided per Year' =
+			VAR storeHC = CALCULATE ( [Avg Month-End Headcount], dim_location[site_type] = "Store", dim_date[reset_period] = "Post-Reset" )
+			RETURN - [Reset Effect pts] / 100 * storeHC
+		formatString: #,0
+		displayFolder: Turnover
+		lineageTag: 2eaaada9-8f74-45c1-827f-e3796e8ad45d
+
+	measure 'Turnover by Group' = IF ( SELECTEDVALUE ( dim_location[reset_group] ) <> "Head Office", [Vol Turnover] )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: 7bc30bcf-bd42-40a5-ad02-5f9a094e81bf
+
+	measure 'Pre by Group' = IF ( SELECTEDVALUE ( dim_location[reset_group] ) <> "Head Office", [Vol Turnover Pre] )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: 00dd2c2c-c69f-4493-9ecd-5dc64eec1478
+
+	measure 'Post by Group' = IF ( SELECTEDVALUE ( dim_location[reset_group] ) <> "Head Office", [Vol Turnover Post] )
+		formatString: 0.0%
+		displayFolder: Turnover
+		lineageTag: bb0148f2-533f-4741-8240-9d3d08e7f3e1
+
+	measure 'Leavers per 100 a Year' = DIVIDE ( [Vol Leavers], CALCULATE ( [Month End Headcount Rows], REMOVEFILTERS ( dim_employee ) ) ) * 12 * 100
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: 364ab4ad-578e-4ffc-9f00-2bd2787483db
+
+	measure 'Store Reason Rate Pre' = CALCULATE ( [Leavers per 100 a Year], dim_location[site_type] = "Store", dim_date[reset_period] = "Pre-Reset" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: e187407f-dcf8-4cb3-933e-9964654ce9b5
+
+	measure 'Store Reason Rate Post' = CALCULATE ( [Leavers per 100 a Year], dim_location[site_type] = "Store", dim_date[reset_period] = "Post-Reset" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: 505625e4-c125-4b83-bb12-7c460ffda187
+
+	measure 'Pay or Hours Exits Pre' = CALCULATE ( [Store Reason Rate Pre], dim_employee[reason_group] = "Pay or hours" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: 42464f16-22c9-4561-99d5-1186e04f5f76
+
+	measure 'Pay or Hours Exits Post' = CALCULATE ( [Store Reason Rate Post], dim_employee[reason_group] = "Pay or hours" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: 5756ae91-8e1b-4130-80e2-22c683cc383a
+
+	measure 'Other Exits Pre' = CALCULATE ( [Store Reason Rate Pre], dim_employee[reason_group] = "Every other reason" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: c84e9690-c649-4abd-b211-7b562b27720b
+
+	measure 'Other Exits Post' = CALCULATE ( [Store Reason Rate Post], dim_employee[reason_group] = "Every other reason" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: 41557997-d715-421a-8070-89f806b96499
+
+	measure 'Store Change pts' = IF ( SELECTEDVALUE ( dim_location[site_type] ) = "Store", [Turnover Change pts] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Stores
+		lineageTag: 5f661ac4-7678-443d-ac55-e2db1cf61957
+
+	measure 'Store Change Colour' = IF ( [Store Change pts] >= - [Improvement Threshold], "#B8862B", "#3346A6" )
+		displayFolder: Stores
+		lineageTag: 8cc1f0be-8419-42f0-87c7-2840ffc17d9f
+
+	measure 'Store Pay or Hours Exits Pre' =
+			IF (
+			    SELECTEDVALUE ( dim_location[site_type] ) = "Store",
+			    CALCULATE ( [Leavers per 100 a Year], dim_date[reset_period] = "Pre-Reset", dim_employee[reason_group] = "Pay or hours" ) + 0
+			)
+		formatString: 0.0
+		displayFolder: Stores
+		lineageTag: 23020edd-9186-4c39-9b3a-b1235cc756de
+
+	measure 'Stores Where Turnover Fell' =
+			COUNTROWS (
+			    FILTER (
+			        CALCULATETABLE ( VALUES ( dim_location[site_name] ), dim_location[site_type] = "Store" ),
+			        [Turnover Change pts] < 0
+			    )
+			)
+		formatString: 0
+		displayFolder: Stores
+		lineageTag: 53d157e4-c8bf-482a-b057-82c5fef03fd8
+
+	measure 'Stores Flat or Up' =
+			COUNTROWS (
+			    FILTER (
+			        CALCULATETABLE ( VALUES ( dim_location[site_name] ), dim_location[site_type] = "Store" ),
+			        [Turnover Change pts] >= -2
+			    )
+			)
+		formatString: 0
+		displayFolder: Stores
+		lineageTag: 9885e218-277f-412c-94ed-3ae139529505
+
+	measure 'Median Store Change pts' =
+			MEDIANX (
+			    CALCULATETABLE ( VALUES ( dim_location[site_name] ), dim_location[site_type] = "Store" ),
+			    [Turnover Change pts]
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Stores
+		lineageTag: 72ad6f7c-1ba4-4823-9bbd-d0cdae18b144
+
+	measure 'Responses' = COUNTROWS ( fact_engagement_survey )
+		formatString: #,0
+		displayFolder: Engagement
+		lineageTag: b7db51bf-fecb-43e9-ab37-40ef7daa8cc8
+
+	measure 'eNPS' =
+			VAR n = COUNTROWS ( fact_engagement_survey )
+			VAR p = CALCULATE ( COUNTROWS ( fact_engagement_survey ), fact_engagement_survey[enps_score] >= 9 )
+			VAR d = CALCULATE ( COUNTROWS ( fact_engagement_survey ), fact_engagement_survey[enps_score] <= 6 )
+			RETURN IF ( n >= 10, ( DIVIDE ( p, n ) - DIVIDE ( d, n ) ) * 100 )
+		formatString: +0;-0;0
+		displayFolder: Engagement
+		lineageTag: 5898a1bb-0c57-44f9-87b2-2cc471b13164
+
+	measure 'Store eNPS' = CALCULATE ( [eNPS], fact_engagement_survey[survey_group] = "Store" )
+		formatString: +0;-0;0
+		displayFolder: Engagement
+		lineageTag: df0fa8d2-25c7-4742-9a5b-6ee249e02d75
+
+	measure 'Fair Pay Score' = IF ( [Responses] >= 10, AVERAGE ( fact_engagement_survey[q_fair_pay] ) )
+		formatString: 0.00
+		displayFolder: Engagement
+		lineageTag: 15475bc5-cc64-467d-9eb7-5d5b7a1d4ee0
+
+	measure 'Rota Score' = IF ( [Responses] >= 10, AVERAGE ( fact_engagement_survey[q_rota_hours] ) )
+		formatString: 0.00
+		displayFolder: Engagement
+		lineageTag: 7af26612-bc82-48b4-9613-44a7aa48e79c
+
+	measure 'Career Score' = IF ( [Responses] >= 10, AVERAGE ( fact_engagement_survey[q_career] ) )
+		formatString: 0.00
+		displayFolder: Engagement
+		lineageTag: aadf1f31-162a-41ca-b065-1ceb41c8f17a
+
+	measure 'Test eNPS' = CALCULATE ( AVERAGE ( StoreWave[enps] ), StoreWave[in_test] = TRUE () )
+		formatString: +0;-0;0
+		displayFolder: Engagement
+		lineageTag: eb7f6188-677e-43a7-ac73-2cd729be375a
+
+	measure 'Test Next-6m Turnover' = CALCULATE ( AVERAGE ( StoreWave[turnover_next6m] ), StoreWave[in_test] = TRUE () )
+		formatString: 0.0%
+		displayFolder: Engagement
+		lineageTag: 033caf89-5ed7-40d9-a7c8-4f07852b51c0
+
+	measure 'Store-Waves Tested' = CALCULATE ( COUNTROWS ( StoreWave ), StoreWave[in_test] = TRUE () )
+		formatString: 0
+		displayFolder: Engagement
+		lineageTag: 6d6db2bf-a776-4a83-ae79-0f2b20d13ddb
+
+	measure 'Voluntary Leavers (people)' = CALCULATE ( COUNTROWS ( dim_employee ), dim_employee[leaver_type] = "Voluntary" )
+		formatString: #,0
+		displayFolder: Losing people
+		lineageTag: a4194c4f-f417-4f60-80bc-a82024bf2a81
+
+	measure 'Share of Voluntary Leavers' = DIVIDE ( [Voluntary Leavers (people)], CALCULATE ( [Voluntary Leavers (people)], REMOVEFILTERS ( dim_employee[service_band], dim_employee[service_band_order] ) ) )
+		formatString: 0.0%
+		displayFolder: Losing people
+		lineageTag: e3c5f2ee-cf9c-4c8e-ab30-328a293694b3
+
+	measure 'First-Year Share of Leavers' = DIVIDE ( CALCULATE ( [Voluntary Leavers (people)], dim_employee[is_first_year_resignation] = TRUE () ), [Voluntary Leavers (people)] )
+		formatString: 0.0%
+		displayFolder: Losing people
+		lineageTag: fc719564-b566-46ed-8f8d-cc1f79165d35
+
+	measure 'Cohort Hires' = CALCULATE ( COUNTROWS ( dim_employee ), dim_employee[in_first_year_cohort] = TRUE () )
+		formatString: #,0
+		displayFolder: Losing people
+		lineageTag: 8109f725-b3b5-4343-863f-5a1ea9554af7
+
+	measure 'First-Year Resignation Rate' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( dim_employee ), dim_employee[in_first_year_cohort] = TRUE (), dim_employee[is_first_year_resignation] = TRUE () ),
+			    [Cohort Hires]
+			)
+		formatString: 0.0%
+		displayFolder: Losing people
+		lineageTag: 169fdae5-9d15-4922-ac79-59a73d86dd34
+
+	measure 'Median Days to Fill' = CALCULATE ( MEDIAN ( fact_recruitment[days_to_fill] ), fact_recruitment[status] IN { "Filled", "Offer Accepted" } )
+		formatString: 0
+		displayFolder: Recruitment
+		lineageTag: 113f0f57-04da-4a04-bc8d-e218d61a9fed
+
+	measure 'Offer Acceptance' = CALCULATE ( DIVIDE ( SUM ( fact_recruitment[offers_accepted] ), SUM ( fact_recruitment[offers] ) ), KEEPFILTERS ( fact_recruitment[recruitment_source] <> "Internal" ) )
+		formatString: 0.0%
+		displayFolder: Recruitment
+		lineageTag: c08a21c2-35d2-4031-9775-ae7863fcfdec
+
+	measure 'Src Offer Acceptance' = CALCULATE ( [Offer Acceptance], TREATAS ( VALUES ( dim_source[source] ), fact_recruitment[recruitment_source] ) )
+		formatString: 0.0%
+		displayFolder: Recruitment
+		lineageTag: 694305fc-f67d-4fa4-a27e-61f1767f0a7a
+
+	measure 'Src First-Year Resignation' = CALCULATE ( [First-Year Resignation Rate], TREATAS ( VALUES ( dim_source[source] ), dim_employee[recruitment_source] ) )
+		formatString: 0.0%
+		displayFolder: Recruitment
+		lineageTag: bb44c525-6492-40fe-b02c-d7de3fb90497
+
+	measure 'First-Year Retention Rate' =
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( dim_employee ),
+			        dim_employee[in_first_year_cohort] = TRUE (),
+			        FILTER ( dim_employee, ISBLANK ( dim_employee[service_days] ) || dim_employee[service_days] >= 365 )
+			    ),
+			    [Cohort Hires]
+			)
+		formatString: 0.0%
+		displayFolder: Losing people
+		lineageTag: 8385c389-d469-4413-b6a4-9f80779e69f2
+
+	measure 'Src First-Year Retention' = CALCULATE ( [First-Year Retention Rate], TREATAS ( VALUES ( dim_source[source] ), dim_employee[recruitment_source] ) )
+		formatString: 0.0%
+		displayFolder: Recruitment
+		lineageTag: 1987f27e-7d75-4c7e-9de0-18f209086f50
+
+	measure 'Src Cohort Hires' = CALCULATE ( [Cohort Hires], TREATAS ( VALUES ( dim_source[source] ), dim_employee[recruitment_source] ) )
+		formatString: #,0
+		displayFolder: Recruitment
+		lineageTag: f962ae2a-001e-425f-a956-28c0b0c3e33e
+
+	measure 'Src Share of Hires' = DIVIDE ( [Src Cohort Hires], CALCULATE ( [Cohort Hires], REMOVEFILTERS ( dim_source ) ) )
+		formatString: 0%
+		displayFolder: Recruitment
+		lineageTag: 089363d9-e05c-4e1c-ae16-dd86cd3eb2c3
+
+	measure 'Src Median Days to Fill' = CALCULATE ( [Median Days to Fill], TREATAS ( VALUES ( dim_source[source] ), fact_recruitment[recruitment_source] ) )
+		formatString: 0
+		displayFolder: Recruitment
+		lineageTag: 4dfe0f10-4bb3-47ed-96dd-41eae18fd2e2
+
+	measure 'Src Bar Colour' = SWITCH ( SELECTEDVALUE ( dim_source[source] ), "Employee Referral", "#3346A6", "Job Board", "#B8862B", "#B9BED3" )
+		displayFolder: Recruitment
+		lineageTag: 302ec4fc-1da0-462c-80d0-6af1a180664e
+
+	measure 'Absence Rate' = DIVIDE ( SUM ( fact_absence[working_days_lost] ), SUM ( fact_headcount_monthly[available_working_days] ) )
+		formatString: 0.00%
+		displayFolder: Absence
+		lineageTag: ca601148-e054-4578-b86f-5232584856b9
+
+	measure 'Company Absence Rate' = CALCULATE ( [Absence Rate], REMOVEFILTERS ( dim_location ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_shift ) )
+		formatString: 0.00%
+		displayFolder: Absence
+		lineageTag: 166ebfbe-1814-4f56-9b89-26e981bd5b4b
+
+	measure 'Shift Absence Rate' =
+			DIVIDE (
+			    CALCULATE ( SUM ( fact_absence[working_days_lost] ), TREATAS ( VALUES ( dim_shift[shift] ), fact_absence[shift] ) ),
+			    CALCULATE ( SUM ( fact_headcount_monthly[available_working_days] ), TREATAS ( VALUES ( dim_shift[shift] ), fact_headcount_monthly[shift] ) )
+			)
+		formatString: 0.00%
+		displayFolder: Absence
+		lineageTag: 79328e1b-0635-429b-888a-35e66b00fec3
+
+	measure 'Share of Days Lost' = DIVIDE ( SUM ( fact_absence[working_days_lost] ), CALCULATE ( SUM ( fact_absence[working_days_lost] ), REMOVEFILTERS ( fact_absence[absence_reason] ) ) )
+		formatString: 0.0%
+		displayFolder: Absence
+		lineageTag: babaad64-a72c-4670-8002-689b49594381
+
+	measure 'Absence Bar Colour' = IF ( [Absence Rate] > [Company Absence Rate], "#B8862B", "#B9BED3" )
+		displayFolder: Absence
+		lineageTag: c60eb05d-797a-406d-ab47-4431aa87cc2e
+
+	measure 'Median Hourly Male' = CALCULATE ( MEDIAN ( fact_headcount_monthly[hourly_rate] ), dim_employee[gender] = "Male", fact_headcount_monthly[month_end_date] = DATE ( 2026, 4, 30 ), fact_headcount_monthly[headcount_flag] = TRUE () )
+		formatString: \£#,0.00
+		displayFolder: Pay gap
+		lineageTag: 3b69ce2f-90d1-4c3c-942d-5efedfa7639a
+
+	measure 'Median Hourly Female' = CALCULATE ( MEDIAN ( fact_headcount_monthly[hourly_rate] ), dim_employee[gender] = "Female", fact_headcount_monthly[month_end_date] = DATE ( 2026, 4, 30 ), fact_headcount_monthly[headcount_flag] = TRUE () )
+		formatString: \£#,0.00
+		displayFolder: Pay gap
+		lineageTag: cbef2f46-d8c6-4c42-8754-256a0dc6ae06
+
+	measure 'Median Pay Gap' = IF ( NOT ISBLANK ( [Median Hourly Male] ) && NOT ISBLANK ( [Median Hourly Female] ), DIVIDE ( [Median Hourly Male] - [Median Hourly Female], [Median Hourly Male] ) )
+		formatString: 0.0%
+		displayFolder: Pay gap
+		lineageTag: d303aa3d-dc85-4f06-a3fc-d315c8ac5607
+
+	measure 'Snapshot Headcount' = CALCULATE ( COUNTROWS ( fact_headcount_monthly ), fact_headcount_monthly[month_end_date] = DATE ( 2026, 4, 30 ), fact_headcount_monthly[headcount_flag] = TRUE () )
+		formatString: #,0
+		displayFolder: Pay gap
+		lineageTag: 5e936888-65fd-4741-b896-2fc0f41916ff
+
+	measure 'Female Share' = DIVIDE ( CALCULATE ( [Snapshot Headcount], dim_employee[gender] = "Female" ), [Snapshot Headcount] )
+		formatString: 0%
+		displayFolder: Pay gap
+		lineageTag: aff93735-6694-4936-83db-2ca2abab7abf
+
+	measure 'Gap Bar Colour' = IF ( [Median Pay Gap] > 0.02, "#B8862B", "#B9BED3" )
+		displayFolder: Pay gap
+		lineageTag: a88e4665-cfa7-409b-a701-b3357ce2489d
+
+	measure 'Comparison Change pts' = ( [Comparison Post] - [Comparison Pre] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Turnover
+		lineageTag: 479f8591-5c5a-43c2-9c87-99107c1a69ca
+
+	measure 'Store Change Total pts' = ( [Store Post] - [Store Pre] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Turnover
+		lineageTag: bc250a73-a933-4912-9463-0fb4b3d3ea87
+
+	measure 'Store Rota Score' = CALCULATE ( [Rota Score], fact_engagement_survey[survey_group] = "Store" )
+		formatString: 0.00
+		displayFolder: Engagement
+		lineageTag: 797a7d42-86b3-4555-87a2-8da2e45b1941
+
+	measure 'Store Fair Pay Score' = CALCULATE ( [Fair Pay Score], fact_engagement_survey[survey_group] = "Store" )
+		formatString: 0.00
+		displayFolder: Engagement
+		lineageTag: 880cf585-d781-49aa-9bcb-c07adff95263
+
+	measure 'Store Career Score' = CALCULATE ( [Career Score], fact_engagement_survey[survey_group] = "Store" )
+		formatString: 0.00
+		displayFolder: Engagement
+		lineageTag: 5f19c7cc-72c0-4d52-91a9-67e67401eb1f
+
+	measure 'Under 3 Months Share' = CALCULATE ( [Share of Voluntary Leavers], dim_employee[service_band] = "Under 3 months" )
+		formatString: 0.0%
+		displayFolder: Losing people
+		lineageTag: bc22e8c7-7666-4d58-b494-97f394bd9151
+
+	measure 'Age 18-24 Turnover' = CALCULATE ( [Vol Turnover], fact_headcount_monthly[age_band] = "18-24" )
+		formatString: 0.0%
+		displayFolder: Losing people
+		lineageTag: d601d994-ff07-4e8a-bf4f-b0c2d21e18d9
+
+	measure 'Job Board vs Referral' =
+			DIVIDE (
+			    CALCULATE ( [First-Year Resignation Rate], dim_employee[recruitment_source] = "Job Board" ),
+			    CALCULATE ( [First-Year Resignation Rate], dim_employee[recruitment_source] = "Employee Referral" )
+			)
+		formatString: 0.0"x"
+		displayFolder: Losing people
+		lineageTag: b52197d5-e8fa-4897-b8c0-b9bb5888aa70
+
+	measure 'Source Bar Colour Emp' = IF ( SELECTEDVALUE ( dim_employee[recruitment_source] ) = "Employee Referral", "#3346A6", "#B9BED3" )
+		displayFolder: Losing people
+		lineageTag: 0cc84546-2558-4e52-a308-ce9e671d989f
+
+	measure 'Company Median Days to Fill' = CALCULATE ( [Median Days to Fill], REMOVEFILTERS ( dim_job ), REMOVEFILTERS ( dim_location ) )
+		formatString: 0
+		displayFolder: Recruitment
+		lineageTag: a549538b-6934-4467-b36d-bfd26a8089f0
+
+	measure 'Referral Offer Acceptance' = CALCULATE ( [Offer Acceptance], fact_recruitment[recruitment_source] = "Employee Referral" )
+		formatString: 0.0%
+		displayFolder: Recruitment
+		lineageTag: 6f93d5d6-1d62-45d8-8209-a9f9a12794cf
+
+	measure 'Other Sources Offer Acceptance' = CALCULATE ( [Offer Acceptance], KEEPFILTERS ( NOT fact_recruitment[recruitment_source] IN { "Employee Referral", "Internal" } ) )
+		formatString: 0.0%
+		displayFolder: Recruitment
+		lineageTag: 957c1793-4439-47ec-87bb-63e1929c1c07
+
+	measure 'Night Absence Rate' = CALCULATE ( [Shift Absence Rate], dim_shift[shift] = "Night" )
+		formatString: 0.00%
+		displayFolder: Absence
+		lineageTag: 614f001f-ace1-46c0-ab42-4ecb25eabdb3
+
+	measure 'Q1 Absence Rate' = CALCULATE ( [Absence Rate], dim_date[quarter_of_year] = 1 )
+		formatString: 0.00%
+		displayFolder: Absence
+		lineageTag: b1f79d24-1869-417b-9310-0e258c90e3c3
+
+	measure 'Long-Term Share of Days' = DIVIDE ( CALCULATE ( SUM ( fact_absence[working_days_lost] ), fact_absence[is_long_term] = TRUE () ), SUM ( fact_absence[working_days_lost] ) )
+		formatString: 0.0%
+		displayFolder: Absence
+		lineageTag: b347adeb-d8a1-4a7d-b3ed-30a197d71215
+
+	measure 'Shift Bar Colour' = IF ( SELECTEDVALUE ( dim_shift[shift] ) = "Night", "#B8862B", "#B9BED3" )
+		displayFolder: Absence
+		lineageTag: 805c7fa1-64a3-4308-b511-adaa6a0c1b09
+
+	measure 'Quarter Bar Colour' = IF ( SELECTEDVALUE ( dim_date[quarter_of_year] ) = 1, "#B8862B", "#B9BED3" )
+		displayFolder: Absence
+		lineageTag: 650b88e1-d255-4d80-9cf6-7ea859ab7448
+
+	measure 'Improvement Threshold' = SELECTEDVALUE ( dim_threshold[threshold], 2 )
+		formatString: 0
+		displayFolder: Stores
+		lineageTag: b31e96cf-4555-4d8e-9c79-921118ff3999
+
+	measure 'Stores Improved' =
+			VAR t = [Improvement Threshold]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            CALCULATETABLE ( VALUES ( dim_location[site_name] ), dim_location[site_type] = "Store" ),
+			            [Turnover Change pts] < - t
+			        )
+			    )
+		formatString: 0
+		displayFolder: Stores
+		lineageTag: 7aecdcb0-c109-42a8-af59-3047dc404fc3
+
+	measure 'Stores Limited' =
+			VAR t = [Improvement Threshold]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            CALCULATETABLE ( VALUES ( dim_location[site_name] ), dim_location[site_type] = "Store" ),
+			            [Turnover Change pts] >= - t
+			        )
+			    )
+		formatString: 0
+		displayFolder: Stores
+		lineageTag: 8db9d69a-5300-4cce-b059-79200c1bb904
+
+	measure 'Store Reason Change pts' = [Store Reason Rate Post] - [Store Reason Rate Pre]
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Reasons
+		lineageTag: ea281152-9649-4766-8353-77ae84343969
+
+	measure 'Store Headcount Post' = IF ( SELECTEDVALUE ( dim_location[site_type] ) = "Store", CALCULATE ( [Avg Month-End Headcount], dim_date[reset_period] = "Post-Reset" ) )
+		formatString: #,0
+		displayFolder: Stores
+		lineageTag: ad10f091-ca77-4cf5-88d4-326f16a94dab
+
+	measure 'Store Turnover Post' = IF ( SELECTEDVALUE ( dim_location[site_type] ) = "Store", [Vol Turnover Post] )
+		formatString: 0.0%
+		displayFolder: Stores
+		lineageTag: f27910a4-4d6c-4483-93d8-43c90410a63e
+
+	measure 'Expected Resignations a Year' = [Store Headcount Post] * [Store Turnover Post]
+		formatString: #,0
+		displayFolder: Stores
+		lineageTag: 40dc6b65-e466-4ece-9c4a-c66d683876b2
+
+	measure 'Store Weekly Base Pay Mar 2025' =
+			CALCULATE (
+			    SUMX ( fact_headcount_monthly, fact_headcount_monthly[hourly_rate] * fact_headcount_monthly[contracted_hours_per_week] ),
+			    fact_headcount_monthly[month_end_date] = DATE ( 2025, 3, 31 ),
+			    fact_headcount_monthly[headcount_flag] = TRUE (),
+			    dim_location[site_type] = "Store"
+			)
+		formatString: \£#,0
+		displayFolder: Reset economics
+		lineageTag: 7635ed4e-0a76-4b02-a605-a76dd39621cd
+
+	measure 'Reset Pay Premium' = 0.0167
+		formatString: 0.00%
+		displayFolder: Reset economics
+		lineageTag: 71d70210-ee9a-48ba-ab7c-c15bb697b115
+
+	measure 'Extra Hours Cost' =
+			VAR h0 = CALCULATE ( AVERAGE ( fact_headcount_monthly[contracted_hours_per_week] ), fact_headcount_monthly[month_end_date] = DATE ( 2025, 3, 31 ), fact_headcount_monthly[headcount_flag] = TRUE (), dim_location[site_type] = "Store" )
+			VAR h1 = CALCULATE ( AVERAGE ( fact_headcount_monthly[contracted_hours_per_week] ), fact_headcount_monthly[month_end_date] = DATE ( 2025, 7, 31 ), fact_headcount_monthly[headcount_flag] = TRUE (), dim_location[site_type] = "Store" )
+			VAR n = CALCULATE ( COUNTROWS ( fact_headcount_monthly ), fact_headcount_monthly[month_end_date] = DATE ( 2025, 7, 31 ), fact_headcount_monthly[headcount_flag] = TRUE (), dim_location[site_type] = "Store" )
+			VAR r = CALCULATE ( AVERAGE ( fact_headcount_monthly[hourly_rate] ), fact_headcount_monthly[month_end_date] = DATE ( 2025, 7, 31 ), fact_headcount_monthly[headcount_flag] = TRUE (), dim_location[site_type] = "Store" )
+			RETURN ( h1 - h0 ) * n * r * 52
+		formatString: \£#,0
+		displayFolder: Reset economics
+		lineageTag: 701a7c7b-d12b-4e16-a5d6-f782c681d91f
+
+	measure 'Break-even incl. Hours' = DIVIDE ( [Reset Extra Pay Cost] + [Extra Hours Cost], [Resignations Credited] )
+		formatString: \£#,0
+		displayFolder: Reset economics
+		lineageTag: e87120f3-454e-4f9a-be72-3055219f8295
+
+	measure 'Selected Store' = SELECTEDVALUE ( dim_location[site_name], "Select a store" )
+		displayFolder: Stores
+		lineageTag: 573f1651-ec89-4a01-8391-b9f7537792ab
+
+	measure 'Reason Rate Pre' = CALCULATE ( [Leavers per 100 a Year], dim_date[reset_period] = "Pre-Reset" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: 5b365512-6960-4b27-bf2f-6da51b242121
+
+	measure 'Reason Rate Post' = CALCULATE ( [Leavers per 100 a Year], dim_date[reset_period] = "Post-Reset" )
+		formatString: 0.0
+		displayFolder: Reasons
+		lineageTag: e2cde09c-a2ea-4dfa-b86e-793f84945d00
+
+	measure 'Latest eNPS' = CALCULATE ( [eNPS], fact_engagement_survey[survey_wave] = "June 2026" )
+		formatString: +0;-0;0
+		displayFolder: Engagement
+		lineageTag: 4f991060-b769-4b3d-a960-6873903cdb7d
+
+	measure 'DC Shift Absence Rate' = CALCULATE ( [Shift Absence Rate], dim_location[site_type] = "Distribution Centre" )
+		formatString: 0.00%
+		displayFolder: Absence
+		lineageTag: d3de4ddf-e4ce-4b59-92f9-24d9e037bba7
+
+	measure 'DC Night Absence Rate' = CALCULATE ( [DC Shift Absence Rate], dim_shift[shift] = "Night" )
+		formatString: 0.00%
+		displayFolder: Absence
+		lineageTag: 26fc0f02-fcbd-4f86-8334-b688e3972e10
+
+	measure 'Attribution Share' = SELECTEDVALUE ( dim_attribution[share], 1 )
+		formatString: 0%
+		displayFolder: Reset economics
+		lineageTag: 798dd7aa-fe32-4dab-a9d4-f4fa7a9fe571
+
+	measure 'Resignations Credited' = [Resignations Avoided per Year] * [Attribution Share]
+		formatString: #,0
+		displayFolder: Reset economics
+		lineageTag: cf9929f8-8a68-4891-9af9-a99eae6c9cf3
+
+	measure 'Net incl. Hours' = [Reset Gross Saving] - [Reset Extra Pay Cost] - [Extra Hours Cost]
+		formatString: \£#,0;-\£#,0;\£0
+		displayFolder: Reset economics
+		lineageTag: 8c19e7df-2813-4387-8f09-1b3be53eea08
+
+	measure 'Requisitions per 100 a Year' = DIVIDE ( COUNTROWS ( fact_recruitment ), [Month End Headcount Rows] ) * 12 * 100
+		formatString: 0.0
+		displayFolder: Recruitment
+		lineageTag: 264e2cbd-6d8f-438f-aaf9-c046c603f60a
+
+	measure 'Store Requisitions Pre' = CALCULATE ( [Requisitions per 100 a Year], dim_location[site_type] = "Store", dim_date[reset_period] = "Pre-Reset" )
+		formatString: 0.0
+		displayFolder: Recruitment
+		lineageTag: 6d2f3d6b-c72c-4309-baed-64ac4f8511e6
+
+	measure 'Store Requisitions Post' = CALCULATE ( [Requisitions per 100 a Year], dim_location[site_type] = "Store", dim_date[reset_period] = "Post-Reset" )
+		formatString: 0.0
+		displayFolder: Recruitment
+		lineageTag: bf1b9d18-1924-4a12-a8b9-eb13fdbdea61
+
+	measure 'Store Requisitions Change' = DIVIDE ( [Store Requisitions Post], [Store Requisitions Pre] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: Recruitment
+		lineageTag: 5cc07926-01d4-4bc5-8a66-81df55584814
+
+	measure 'Area Store Pre' = CALCULATE ( [Vol Turnover Pre], dim_location[site_type] = "Store" )
+		formatString: 0.0%
+		displayFolder: Stores
+		lineageTag: 6671313b-6974-48e7-9631-eddf5f3cc728
+
+	measure 'Area Store Post' = CALCULATE ( [Vol Turnover Post], dim_location[site_type] = "Store" )
+		formatString: 0.0%
+		displayFolder: Stores
+		lineageTag: 35243e9a-9f41-4ea1-bbbb-69aa828ecd61
+
+	measure 'Assumed Replacement Cost' = SELECTEDVALUE ( ReplacementCost[cost], 3000 )
+		formatString: \£#,0
+		displayFolder: Reset economics
+		lineageTag: f678629c-d806-408c-be4f-7509fa980257
+
+	measure 'Reset Extra Pay Cost' = [Store Weekly Base Pay Mar 2025] * 52 * [Reset Pay Premium]
+		formatString: \£#,0
+		displayFolder: Reset economics
+		lineageTag: 5bfec7fb-86ea-49ac-bae7-531ee3a4adfb
+
+	measure 'Reset Gross Saving' = [Resignations Credited] * [Assumed Replacement Cost]
+		formatString: \£#,0
+		displayFolder: Reset economics
+		lineageTag: 26204c00-d96e-4a44-ada1-7e4bd5f650f8
+
+	measure 'Reset Net Benefit' = [Reset Gross Saving] - [Reset Extra Pay Cost]
+		formatString: \£#,0;-\£#,0;\£0
+		displayFolder: Reset economics
+		lineageTag: 1c2e388d-2b55-4600-9714-28c0d5c6a088
+
+	measure 'Break-even Replacement Cost' = DIVIDE ( [Reset Extra Pay Cost], [Resignations Credited] )
+		formatString: \£#,0
+		displayFolder: Reset economics
+		lineageTag: 1aec1ade-644b-4515-8955-c9d3ef04b830
+
+	measure 'Break-even Hours Text' = "Pay and hours scenario: " & FORMAT ( [Break-even incl. Hours], "\£#,0" ) & " per leaver"
+		displayFolder: Reset economics
+		lineageTag: 86bf3ab9-d6b8-4596-b32e-f497f6b3888a
+
+	measure 'Break-even Note' = "at " & FORMAT ( [Attribution Share], "0%" ) & " of an estimated " & FORMAT ( [Resignations Avoided per Year], "#,0" ) & " fewer resignations a year credited to the reset"
+		displayFolder: Reset economics
+		lineageTag: 77df11f3-8f54-4d7b-b59d-f379f12f3af3
+
+	measure 'Store Bars Title' = FORMAT ( [Stores Improved], "0" ) & " of 60 stores fell by more than " & [Improvement Threshold] & IF ( [Improvement Threshold] = 1, " point", " points" ) & "; " & FORMAT ( [Stores Limited], "0" ) & " did not (gold)"
+		displayFolder: Stores
+		lineageTag: e5d8a799-5b16-40bc-b50b-58d92584e5c2
+
+	measure 'Snapshot Headcount Text' = FORMAT ( [Snapshot Headcount], "#,0" )
+		displayFolder: Pay gap
+		lineageTag: a7c9fc8c-422b-4f92-8b89-3ab4088191b1
+
+	measure 'Saving Text' = FORMAT ( [Reset Gross Saving], "\£#,0" )
+		displayFolder: Reset economics
+		lineageTag: a0119718-cfc8-46b8-93d1-6d9a9af9dd7c
+
+	measure 'Net Pay Text' = FORMAT ( [Reset Net Benefit], "\£#,0;-\£#,0" )
+		displayFolder: Reset economics
+		lineageTag: f554cccd-c27f-4058-b4ea-4c26e422c41f
+
+	measure 'Net Hours Text' = FORMAT ( [Net incl. Hours], "\£#,0;-\£#,0" )
+		displayFolder: Reset economics
+		lineageTag: f9781a79-9c54-488f-ba89-180a7df4e3b6
+
+	measure 'Break-even Text' = FORMAT ( [Break-even Replacement Cost], "\£#,0" )
+		displayFolder: Reset economics
+		lineageTag: 9527ab92-65cd-4e22-93e9-7ea24e92ca05
+
+	measure 'Net Benefit Colour' = IF ( [Reset Net Benefit] >= 0, "#3346A6", "#B8862B" )
+		displayFolder: Reset economics
+		lineageTag: cf455cff-2374-4815-976a-202ade53754a
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2f5f09e6-03a5-47e9-a648-6b5f66619bbd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = {1}
+
+	annotation PBI_Id = 66eef463299041caa7aed680e9596532

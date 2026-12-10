@@ -1,0 +1,447 @@
+===== a1_reset.py
+== Annualised voluntary turnover by group x period
+Store Pre-Reset: 41.8% (L=923, HCrows=26493) | Transition: 28.8% (L=130, HCrows=5412) | Post-Reset: 24.4% (L=551, HCrows=27068)
+Distribution Centre Pre-Reset: 23.3% (L=159, HCrows=8183) | Transition: 21.3% (L=29, HCrows=1636) | Post-Reset: 22.9% (L=156, HCrows=8182)
+Contact Centre Pre-Reset: 37.8% (L=98, HCrows=3110) | Transition: 28.6% (L=15, HCrows=630) | Post-Reset: 33.6% (L=88, HCrows=3143)
+Head Office Pre-Reset: 13.3% (L=39, HCrows=3531) | Transition: 10.3% (L=6, HCrows=700) | Post-Reset: 10.2% (L=30, HCrows=3528)
+Store           pre  41.8  post  24.4  change -17.4 pts (-42%)
+Control DC+CC   pre  27.3  post  25.9  change  -1.5 pts (-5%)
+DC              pre  23.3  post  22.9  change  -0.4 pts (-2%)
+CC              pre  37.8  post  33.6  change  -4.2 pts (-11%)
+HO              pre  13.3  post  10.2  change  -3.0 pts (-23%)
+Company         pre  35.4  post  23.6  change -11.8 pts (-33%)
+Simple DiD (store vs DC+CC): -15.9 pts
+grp         DC+CC    HO  Store
+year_month                    
+2024-03      30.9  11.8   39.3
+2024-06      26.5  10.2   41.8
+2024-09      22.7   8.5   41.0
+2024-12      24.9  17.1   46.8
+2025-03      31.5  18.7   40.1
+2025-06      23.3  10.3   28.8
+2025-09      28.6   8.6   27.1
+2025-12      24.3   8.5   24.4
+2026-03      25.5  13.7   26.9
+2026-06      27.7   8.5   22.8
+2026-09      23.2  11.8   21.0
+reset_period             site_name  store_format                    region  Post-Reset  Pre-Reset   chg  H_Post-Reset  H_Pre-Reset  avg_hc_post
+45                         Preston      Standard                North West        44.3      116.2 -71.9         433.0        413.0         28.9
+26                       Inverness       Compact                  Scotland        34.7      100.8 -66.1         277.0        262.0         18.5
+24                     Hammersmith       Compact                    London        25.8       89.9 -64.1         279.0        267.0         18.6
+38                         Newport       Compact                     Wales        30.7       85.4 -54.7         274.0        267.0         18.3
+29                           Leeds  Large Format  Yorkshire and The Humber        27.6       78.8 -51.2         608.0        594.0         40.5
+11                      Chelmsford       Compact           East of England        43.0       89.9 -46.9         279.0        267.0         18.6
+14                         Croydon      Standard                    London        35.7       81.7 -46.0         437.0        426.0         29.1
+42                          Oxford       Compact                South East        66.7      105.3 -38.7         270.0        262.0         18.0
+35                   Middlesbrough      Standard                North East        10.8       47.2 -36.4         445.0        432.0         29.7
+57                   Wolverhampton      Standard             West Midlands        59.4       92.5 -33.1         424.0        415.0         28.3
+10                        Carlisle       Compact                North West        21.4       53.3 -32.0         281.0        270.0         18.7
+9                          Cardiff  Large Format                     Wales        19.4       49.8 -30.4         619.0        603.0         41.3
+20                          Exeter      Standard                South West         2.7       33.0 -30.3         445.0        436.0         29.7
+54                         Swindon  Large Format                South West         5.8       31.3 -25.5         624.0        614.0         41.6
+30                       Leicester  Large Format             East Midlands        47.9       73.0 -25.1         601.0        592.0         40.1
+33                       Maidstone      Standard                South East        19.0       42.0 -22.9         441.0        429.0         29.4
+44                        Plymouth      Standard                South West        33.2       55.7 -22.5         434.0        431.0         28.9
+2                          Belfast  Large Format          Northern Ireland        19.5       41.8 -22.3         616.0        603.0         41.1
+47                         Romford      Standard                    London        13.5       35.8 -22.2         443.0        436.0         29.5
+21                         Glasgow  Large Format                  Scotland        19.4       41.7 -22.2         617.0        605.0         41.1
+49                     Southampton  Large Format                South East        13.5       35.2 -21.8         623.0        613.0         41.5
+55                         Telford      Standard             West Midlands         5.4       27.1 -21.7         444.0        443.0         29.6
+19                         Enfield       Compact                    London         4.3       25.9 -21.6         281.0        278.0         18.7
+48                       Sheffield  Large Format  Yorkshire and The Humber        19.5       37.3 -17.8         616.0        611.0         41.1
+0                         Aberdeen      Standard                  Scotland        18.8       35.6 -16.8         447.0        438.0         29.8
+27                         Ipswich      Standard           East of England        33.3       50.1 -16.8         432.0        431.0         28.8
+32                       Liverpool  Large Format                North West        21.8       37.6 -15.8         606.0        606.0         40.4
+17                          Dundee       Compact                  Scotland        38.8       53.7 -14.9         278.0        268.0         18.5
+56                      Warrington  Large Format                North West        27.4       41.7 -14.3         614.0        605.0         40.9
+39                     Northampton      Standard             East Midlands        16.2       30.4 -14.2         444.0        434.0         29.6
+4                           Bolton      Standard                North West        10.8       24.5 -13.8         446.0        440.0         29.7
+15                           Derby      Standard             East Midlands        13.6       27.3 -13.7         441.0        439.0         29.4
+53                         Swansea      Standard                     Wales         8.2       21.9 -13.7         439.0        438.0         29.3
+52                      Sunderland      Standard                North East         2.7       16.3 -13.7         449.0        441.0         29.9
+25                            Hull      Standard  Yorkshire and The Humber         0.0       13.5 -13.5         448.0        444.0         29.9
+22                      Gloucester       Compact                South West        12.8       25.9 -13.1         282.0        278.0         18.8
+12                      Colchester       Compact           East of England         4.3       17.0 -12.7         277.0        282.0         18.5
+7                          Bristol  Large Format                South West        13.5       25.6 -12.1         622.0        609.0         41.5
+8                        Cambridge      Standard           East of England        24.5       35.9 -11.4         440.0        434.0         29.3
+51                  Stoke-on-Trent      Standard             West Midlands        50.2       61.4 -11.2         430.0        430.0         28.7
+50                       Stockport      Standard                North West        11.0       21.7 -10.8         438.0        442.0         29.2
+43                    Peterborough      Standard           East of England        41.6       49.7  -8.1         433.0        435.0         28.9
+34                      Manchester  Large Format                North West        19.5       27.5  -8.0         615.0        610.0         41.0
+41                      Nottingham  Large Format             East Midlands        41.5       47.4  -5.9         607.0        607.0         40.5
+37             Newcastle upon Tyne  Large Format                North East        11.6       17.5  -5.9         622.0        618.0         41.5
+40                         Norwich  Large Format           East of England        33.7       39.6  -5.9         605.0        606.0         40.3
+36                   Milton Keynes      Standard                South East         8.1       13.5  -5.4         446.0        178.0         29.7
+6                         Brighton       Compact                South East        39.0       43.8  -4.8         277.0        274.0         18.5
+18                       Edinburgh      Standard                  Scotland        24.4       27.5  -3.0         442.0        437.0         29.5
+13                        Coventry  Large Format             West Midlands        27.2       29.2  -1.9         617.0        617.0         41.1
+59                            York      Standard  Yorkshire and The Humber        21.9       21.8   0.0         439.0        440.0         29.3
+46                         Reading  Large Format                South East        31.5       31.5   0.1         609.0        610.0         40.6
+58                       Worcester       Compact             West Midlands        30.2       30.1   0.1         278.0        279.0         18.5
+3                       Birmingham  Large Format             West Midlands        29.6       29.4   0.2         608.0        613.0         40.5
+23                       Guildford       Compact                South East        34.8       34.4   0.4         276.0        279.0         18.4
+31                         Lincoln      Standard             East Midlands        21.7       16.3   5.4         442.0        441.0         29.5
+5                         Bradford      Standard  Yorkshire and The Humber        39.2       33.4   5.8         429.0        431.0         28.6
+1                      Basingstoke      Standard                South East        33.4       27.5   6.0         431.0        437.0         28.7
+28            Kingston upon Thames       Compact                    London        51.8       35.0  16.8         278.0        274.0         18.5
+16                       Doncaster       Compact  Yorkshire and The Humber        53.3       34.4  18.9         270.0        279.0         18.0
+stores falling: 50 of 60  median chg -14.0  IQR [-23.4, -5.9]
+reset_period  Pre-Reset  Post-Reset   chg
+store_format                             
+Compact            55.0        32.8 -22.2
+Large Format       39.8        23.9 -15.9
+Standard           39.2        22.4 -16.9
+reset_period               chg
+region                        
+Wales                    -32.9
+London                   -27.4
+Scotland                 -24.6
+North West               -23.8
+Northern Ireland         -22.3
+South West               -20.7
+North East               -18.7
+East of England          -17.0
+West Midlands            -11.3
+South East               -10.9
+East Midlands            -10.7
+Yorkshire and The Humber  -9.6
+===== a2_reasons_enps.py
+== Store voluntary leaver reasons, share within period
+reset_period            Post-Reset  Pre-Reset  ...  Post-Reset rate  Pre-Reset rate
+leaver_reason                                  ...                                 
+Pay                             74        257  ...             3.28           11.64
+Hours and Scheduling            75        234  ...             3.32           10.60
+Career Progression             167        129  ...             7.40            5.84
+Personal Circumstances          70         99  ...             3.10            4.48
+Relocation                      44         65  ...             1.95            2.94
+Work Environment                41         51  ...             1.82            2.31
+Return to Education             27         39  ...             1.20            1.77
+Manager Relationship            35         33  ...             1.55            1.49
+Other                           18         16  ...             0.80            0.72
+
+[9 rows x 6 columns]
+== Control (DC+CC) reasons
+reset_period            Post-Reset  Pre-Reset
+leaver_reason                                
+Career Progression            7.10       7.54
+Pay                           4.34       5.31
+Personal Circumstances        3.71       4.04
+Work Environment              2.97       3.08
+Relocation                    1.70       2.44
+Hours and Scheduling          1.91       2.23
+Manager Relationship          2.33       1.59
+Other                         1.17       0.53
+Return to Education           0.64       0.53
+== eNPS by group x wave
+                                                      n   enps  ...   mgr    wb
+survey_group                       survey_wave                  ...            
+Contact Centre                     June 2026      127.0 -39.37  ...  2.61  2.72
+                                   October 2024   149.0 -39.60  ...  2.64  2.55
+                                   October 2025   136.0 -48.53  ...  2.85  2.60
+Distribution Centre                June 2026      280.0   5.36  ...  3.54  3.44
+                                   October 2024   269.0  15.61  ...  3.83  3.61
+                                   October 2025   300.0  12.67  ...  3.76  3.61
+Head Office Commercial             June 2026       71.0  14.08  ...  3.97  4.13
+                                   October 2024    74.0  28.38  ...  3.81  3.80
+                                   October 2025    66.0  42.42  ...  3.91  4.09
+Head Office Support and Operations June 2026       60.0  23.33  ...  3.98  3.82
+                                   October 2024    61.0  40.98  ...  3.90  3.89
+                                   October 2025    57.0  43.86  ...  4.14  4.04
+Head Office Technology             June 2026       52.0   7.69  ...  4.13  3.90
+                                   October 2024    56.0  30.36  ...  3.89  3.64
+                                   October 2025    58.0  10.34  ...  3.55  3.69
+Store                              June 2026     1101.0   7.90  ...  3.70  3.61
+                                   October 2024   995.0 -11.26  ...  3.27  3.19
+                                   October 2025  1036.0   7.24  ...  3.65  3.67
+
+[18 rows x 7 columns]
+== store eNPS by site and wave; next-6-month turnover
+waves               stores  min_n  med_n
+survey_wave                       
+June 2026         60    9.0   18.0
+October 2024      59    6.0   18.0
+October 2025      60    6.0   17.0
+store-waves with n<10: 15
+                   first        last  months
+survey_wave                                 
+June 2026     2026-07-31  2026-12-31       3
+October 2024  2024-11-30  2025-04-30       6
+October 2025  2025-11-30  2026-04-30       6
+pooled r(enps, next6 turnover): -0.478 n= 164
+ wave June 2026 r= -0.496 n= 57  r(mgr,t6)= -0.564
+ wave October 2024 r= -0.275 n= 52  r(mgr,t6)= -0.405
+ wave October 2025 r= -0.555 n= 55  r(mgr,t6)= -0.48
+within-store r: -0.264
+between-store r: -0.626
+within-wave (across stores) r: -0.423
+===== a3_did.py
+TWFE DiD (headcount-weighted, site+month FE, SE clustered by site, 63 sites): -15.8 pts  SE 2.8  95% CI [-21.3, -10.3]
+Placebo (fake reset Oct 2024, pre-period only): 1.8 pts SE 3.6
+grp     Control  Store   gap  gap_vs_pre
+q                                       
+2024Q1     30.9   39.3   8.4        -6.1
+2024Q2     26.5   41.8  15.2         0.8
+2024Q3     22.7   41.0  18.3         3.8
+2024Q4     24.9   46.8  21.9         7.4
+2025Q1     31.5   40.1   8.6        -5.9
+2025Q2     23.3   28.8   5.5        -9.0
+2025Q3     28.6   27.1  -1.5       -16.0
+2025Q4     24.3   24.4   0.1       -14.4
+2026Q1     25.5   26.9   1.4       -13.1
+2026Q2     27.7   22.8  -4.9       -19.4
+2026Q3     23.2   21.0  -2.2       -16.6
+pre-period gap slope: 4.13 pts per year (15 months)
+Store pre slope per yr 2.95
+Control pre slope per yr -1.17
+===== a4_rest.py
+== 2.1 Length of service of voluntary leavers (all leavers in window)
+{'<3m': 23.4, '3-6m': 13.2, '6-12m': 15.8, '1-2y': 18.3, '2-5y': 21.5, '5y+': 7.8}
+share within first year: 52.4 % of 2224
+  Pre Store: first-year share 54.8% (n=923)
+  Pre All: first-year share 52.0% (n=1219)
+  Post Store: first-year share 53.0% (n=551)
+  Post All: first-year share 50.8% (n=825)
+== 2.2 First-year resignation by recruitment source, cohort hired 2024-01-01..2025-09-30
+                    hires   fy  rate
+recruitment_source                  
+Employee Referral     271   56  20.7
+Social Media          269  100  37.2
+Careers Website       353  142  40.2
+Recruitment Agency    330  167  50.6
+Job Board             697  374  53.7
+overall 43.7 n 1920
+                     mean         size      
+st                  False  True  False True 
+recruitment_source                          
+Careers Website     0.270  0.437    74   279
+Employee Referral   0.190  0.214    79   192
+Job Board           0.462  0.556   145   552
+Recruitment Agency  0.459  0.565   183   147
+Social Media        0.375  0.371    32   237
+                                  mean  ...            size
+hire_half          hired from Apr 2025  ... hired pre-reset
+recruitment_source                      ...                
+Careers Website                  0.361  ...             218
+Employee Referral                0.176  ...             141
+Job Board                        0.452  ...             437
+Recruitment Agency               0.562  ...             115
+Social Media                     0.371  ...             175
+
+[5 rows x 4 columns]
+age_band_at_hire    18-24  25-34  35-44  45-54  55 and over
+recruitment_source                                         
+Careers Website      0.36   0.31   0.15   0.12         0.06
+Employee Referral    0.34   0.26   0.18   0.15         0.06
+Job Board            0.38   0.25   0.18   0.11         0.08
+Recruitment Agency   0.31   0.28   0.17   0.14         0.11
+Social Media         0.42   0.20   0.15   0.14         0.09
+== 2.3 Voluntary turnover by age band (monthly age_band), full window and by period
+All {'18-24': 54.4, '25-34': 29.0, '35-44': 20.9, '45-54': 19.4, '55 and over': 21.3}
+Pre-Reset {'18-24': 67.3, '25-34': 34.5, '35-44': 26.3, '45-54': 21.1, '55 and over': 24.3}
+Post-Reset {'18-24': 41.6, '25-34': 23.6, '35-44': 16.9, '45-54': 18.7, '55 and over': 18.8}
+store only all: {'18-24': 55.6, '25-34': 31.5, '35-44': 22.7, '45-54': 24.0, '55 and over': 23.0}
+company: 29.1
+== 3 Recruitment
+                   median       mean  size
+job_family                                
+Store Operations     19.0  20.365683  1999
+Logistics            25.0  26.097619   420
+Customer Service     27.0  28.368217   258
+Support Functions    29.0  31.347826    46
+Commercial           38.0  40.365854    41
+Technology           62.0  62.312500    32
+company median 21.0
+external by family median {'Store Operations': 19.0, 'Logistics': 25.0, 'Customer Service': 27.0, 'Support Functions': 29.5, 'Commercial': 41.5, 'Technology': 86.0}
+                    offers  acc  reqs   apps   ttf  acc_rate
+recruitment_source                                          
+Job Board             1224  962  1008  45994  21.0      78.6
+Careers Website        614  488   509  24169  21.0      79.5
+Social Media           455  366   377  16553  19.0      80.4
+Recruitment Agency     586  475   507  21672  23.0      81.1
+Employee Referral      422  388   403  17780  21.0      91.9
+status {'Filled': 2769, 'Cancelled': 83, 'Open': 42, 'Offer Accepted': 27}
+recruitment_source
+Careers Website       21.0
+Employee Referral     21.0
+Internal              19.0
+Job Board             21.0
+Recruitment Agency    23.0
+Social Media          19.0
+Name: days_to_fill, dtype: float64
+== 4 Absence
+company rate 2.71
+site type {'Contact Centre': 3.85, 'Distribution Centre': 3.92, 'Head Office': 1.17, 'Store': 2.34}
+shift {'Day': 2.41, 'Night': 5.8}
+quarter {1: 3.33, 2: 2.44, 3: 2.28, 4: 2.87}
+DC by shift {'Day': 2.78, 'Night': 5.8}
+reasons share of days {'Gastrointestinal': 3.2, 'Injury': 8.2, 'Other': 10.1, 'Respiratory': 11.6, 'Minor Illness': 15.2, 'Mental Health': 23.9, 'Musculoskeletal': 27.9}
+long-term share of days 41.4
+{1: [np.int32(2024), np.int32(2025), np.int32(2026)], 2: [np.int32(2024), np.int32(2025), np.int32(2026)], 3: [np.int32(2024), np.int32(2025), np.int32(2026)], 4: [np.int32(2024), np.int32(2025)]}
+absence Pre-Reset {'Contact Centre': 4.09, 'Distribution Centre': 4.19, 'Head Office': 1.37, 'Store': 2.55}
+absence Post-Reset {'Contact Centre': 3.67, 'Distribution Centre': 3.82, 'Head Office': 1.03, 'Store': 2.19}
+q                    1     2     3     4
+absence_reason                          
+Gastrointestinal  0.12  0.08  0.06  0.09
+Injury            0.25  0.22  0.22  0.20
+Mental Health     0.79  0.58  0.55  0.69
+Minor Illness     0.55  0.32  0.35  0.44
+Musculoskeletal   0.82  0.74  0.68  0.80
+Other             0.37  0.24  0.18  0.33
+Respiratory       0.43  0.27  0.24  0.31
+===== a5_pay.py
+Apr 2026 median gap 6.3%  male £14.19 female £13.30  n M=1306 F=1487
+mean gap 4.3%
+  grade   gap  male_med  fem_med  n_m  n_f  female_share  mean_gap
+0    G1  0.08     13.22    13.21  491  897         64.63      0.08
+1    G2 -0.07     14.29    14.30  506  302         37.38     -0.00
+2    G3 -0.20     15.17    15.20  149  143         48.97     -0.25
+3    G4  3.83     18.79    18.07   53   76         58.91      1.20
+4    G5  1.29     24.00    23.69   82   58         41.43      0.49
+5    G6 -0.11     31.34    31.38   21    8         27.59     -0.68
+6    G7  1.79     64.86    63.70    4    2         33.33      1.95
+7    G8   NaN       NaN   127.77    0    1        100.00       NaN
+weighted within-grade median gap: nan
+gender               Female   Male
+site_type                         
+Contact Centre        0.660  0.340
+Distribution Centre   0.189  0.811
+Head Office           0.494  0.506
+Store                 0.626  0.374
+gender                                              Female   Male
+row_0                                                            
+<bound method DataFrame.shift of       snapshot...   0.532  0.468 gender                                              Female  Male
+row_0                                                           
+<bound method DataFrame.shift of       snapshot...    1487  1306
+site_type
+Contact Centre         14.375
+Distribution Centre    14.320
+Head Office            19.560
+Store                  13.250
+Name: hourly_rate, dtype: float64
+shift
+Day      13.37
+Night    14.33
+Name: hourly_rate, dtype: float64
+gender             Female  Male
+job_family                     
+Commercial           0.58  0.42
+Customer Service     0.66  0.34
+Logistics            0.19  0.81
+Store Operations     0.63  0.37
+Support Functions    0.59  0.41
+Technology           0.24  0.76 job_family
+Commercial           19.690
+Customer Service     14.375
+Logistics            14.320
+Store Operations     13.260
+Support Functions    16.410
+Technology           23.330
+Name: hourly_rate, dtype: float64
+gender  Female   Male
+pt                   
+False    0.507  0.693
+True     0.493  0.307
+Contact Centre gap 0.6 n 206
+Distribution Centre gap -0.1 n 544
+Head Office gap 13.0 n 235
+Store gap 0.2 n 1808
+mean M 15.22 mean F 14.56 F with male grade mix 15.2
+share of mean gap explained by grade mix 97.5
+2024-04-30 7.1
+2025-04-30 5.2
+2025-09-30 5.2
+2026-09-30 6.3
+gender      Female  Male
+grade_code              
+G1            0.16  0.18
+G2            0.18  0.17
+G3            0.42  0.41
+G4            0.32  0.48
+G5            0.39  0.44
+G6            0.36  0.36
+G7            0.36  0.40
+G8            0.10   NaN
+gender      Female  Male
+grade_code              
+G1             897   491
+G2             302   506
+G3             143   149
+G4              76    53
+G5              58    82
+G6               8    21
+G7               2     4
+G8               1     0
+===== a6_extra.py
+drop Daventry Distribution Centre Distribution Centre DiD -17.0
+drop Doncaster Distribution Centre Distribution Centre DiD -13.7
+drop Sunderland Contact Centre Contact Centre DiD -16.9
+store vol leavers per year pre/post 738 441
+improved >2 49 flat/worse 11
+adjusted predicted first-year resignation % {'Employee Referral': np.float64(20.6), 'Social Media': np.float64(35.6), 'Careers Website': np.float64(40.0), 'Recruitment Agency': np.float64(54.3), 'Job Board': np.float64(52.9)} conv True
+DC shift abs {'Day': 2.78, 'Night': 5.8}
+q        1     2     3     4
+y                           
+2024  3.31  2.63  2.46  2.67
+2025  3.67  2.34  2.41  3.06
+2026  3.04  2.36  1.98   NaN
+raw mean gap 4.33 grade-standardised mean gap 0.11
+store weekly base bill Mar25 607144
+===== a7_v5.py
+r(pre payhrs, chg) -0.74
+r(pre other, chg) -0.68
+r(pre total, chg) -0.78
+chg ~ pre_ph + pre_tot [ 8.39 -0.24 -0.48] [3.12 0.27 0.15]
+r(preA payhrs, chg preB->post) -0.36
+r(preA payhrs, post total) 0.5
+r(pre payhrs, post other chg) -0.15
+thr 0 improved 50 limited 10
+thr 2 improved 49 limited 11
+thr 3 improved 49 limited 11
+thr 5 improved 47 limited 13
+quad: high&limited 9  high&improved 21  low&improved 28  low&limited 2
+                    site  pre_tot  post_tot   chg
+42                Oxford    105.3      66.7 -38.7
+57         Wolverhampton     92.5      59.4 -33.1
+16             Doncaster     34.4      53.3  18.9
+28  Kingston upon Thames     35.0      51.8  16.8
+51        Stoke-on-Trent     61.4      50.2 -11.2
+30             Leicester     73.0      47.9 -25.1
+45               Preston    116.2      44.3 -71.9
+11            Chelmsford     89.9      43.0 -46.9
+43          Peterborough     49.7      41.6  -8.1
+41            Nottingham     47.4      41.5  -5.9
+5               Bradford     33.4      39.2   5.8
+6               Brighton     43.8      39.0  -4.8
+source match 0.958 2769
+0 1
+                    site    team  pre_tot  post_tot   chg
+1            Basingstoke    13.0     27.5      33.4   6.0
+3             Birmingham    10.0     29.4      29.6   0.2
+5               Bradford  5442.0     33.4      39.2   5.8
+13              Coventry    10.0     29.2      27.2  -1.9
+16             Doncaster    10.0     34.4      53.3  18.9
+23             Guildford    13.0     34.4      34.8   0.4
+28  Kingston upon Thames    12.0     35.0      51.8  16.8
+46               Reading    12.0     31.5      31.5   0.1
+58             Worcester    11.0     30.1      30.2   0.1
+0 limited other pre->post 14.9 23.9 improved other 21.4 17.5
+2 limited other pre->post 14.6 24.0 improved other 21.6 17.3
+3 limited other pre->post 14.6 24.0 improved other 21.6 17.3
+5 limited other pre->post 14.3 23.8 improved other 21.9 17.1
+median M 14.19 F 13.3 F reweighted median 14.2 adj median gap % -0.07
+['site_name', 'survey_wave', 'wave_close_date', 'n', 'enps', 'mgr', 'rota', 'pay', 't6', 'L6', 'months', 'first', 'last', 'enps_w', 't6_w', 'enps_c', 't6_c']
+['t6', 't6_w', 't6_c'] ['enps', 'enps_w', 'enps_c'] 164
+q
+1    42.692464
+2    33.383078
+3    25.063723
+4    14.443669
+Name: t6, dtype: float64
+G1 M q25/50/75 [13.16, 13.22, 13.28] F [13.16, 13.21, 13.28]
+G2 M q25/50/75 [14.17, 14.29, 14.47] F [14.17, 14.3, 14.48]
+G3 M q25/50/75 [14.79, 15.17, 15.52] F [14.82, 15.2, 15.6]
+0.4 M 14.06 Frw 14.05
+0.45 M 14.13 Frw 14.14
+0.5 M 14.19 Frw 14.2
+0.55 M 14.26 Frw 14.26
+0.6 M 14.33 Frw 14.35

@@ -1,0 +1,56 @@
+table dim_job
+	lineageTag: 007c2306-d1c8-46d1-ba59-78733fb340ab
+
+	column job_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a122ea9c-9718-418e-8851-9d1d47d31ee5
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_title
+		dataType: string
+		lineageTag: 3da374bb-8ff8-43d5-9b7f-c9b0a7010df7
+		summarizeBy: none
+		sourceColumn: job_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_family
+		dataType: string
+		lineageTag: 19a8e334-d3a7-42a3-9401-6a18b2ba8aa7
+		summarizeBy: none
+		sourceColumn: job_family
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d7c781ea-a9ea-45d9-a6fe-82fa9adf0a6e
+		summarizeBy: none
+		sourceColumn: grade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_manager
+		dataType: boolean
+		lineageTag: fadc0ee7-025c-45d1-8c2a-06e5f6e96bfa
+		summarizeBy: none
+		sourceColumn: is_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_job = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_job.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"job_id", Int64.Type}, {"job_title", type text}, {"job_family", type text}, {"grade_id", Int64.Type}, {"is_manager", type logical}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

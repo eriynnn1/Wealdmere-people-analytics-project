@@ -1,0 +1,66 @@
+relationship c81dc8ff-731a-4b9f-88b1-43cb9e65224d
+	fromColumn: fact_headcount_monthly.month_end_date
+	toColumn: dim_date.date
+
+relationship 60681a75-b09c-44ce-a706-185f04a1d3ff
+	fromColumn: fact_headcount_monthly.employee_id
+	toColumn: dim_employee.employee_id
+
+relationship 0b25cbef-6fd5-449e-a864-2d27c06d0739
+	fromColumn: fact_headcount_monthly.location_id
+	toColumn: dim_location.location_id
+
+relationship b166b1c4-8253-4a02-add2-1cf2e602d086
+	fromColumn: fact_headcount_monthly.job_id
+	toColumn: dim_job.job_id
+
+relationship 34e7cdb3-94b8-4d2c-88dd-30129487ae33
+	fromColumn: fact_recruitment.opened_date
+	toColumn: dim_date.date
+
+relationship f89a8141-ef86-43c4-baba-78ad7e0d9af3
+	fromColumn: fact_recruitment.location_id
+	toColumn: dim_location.location_id
+
+relationship 7d1af026-09f0-4859-988f-609128882ea5
+	fromColumn: fact_recruitment.job_id
+	toColumn: dim_job.job_id
+
+relationship 22b540ce-1595-4101-a51f-00052e56d02c
+	isActive: false
+	fromColumn: fact_recruitment.hired_employee_id
+	toColumn: dim_employee.employee_id
+
+relationship 1de503fb-98a1-46de-b1d2-c7812ef993dd
+	fromColumn: fact_absence.start_date
+	toColumn: dim_date.date
+
+relationship c27478a8-0f35-430b-b27f-804d7d2cb8c5
+	fromColumn: fact_absence.employee_id
+	toColumn: dim_employee.employee_id
+
+relationship 97b7dbb7-19cd-4085-a151-ceec4e108930
+	fromColumn: fact_absence.location_id
+	toColumn: dim_location.location_id
+
+relationship 346705ac-ca04-450c-a605-bc9580b4d545
+	fromColumn: fact_engagement_survey.wave_close_date
+	toColumn: dim_date.date
+
+relationship c80372c5-3311-4fc6-bdf0-2059b487dc85
+	fromColumn: fact_engagement_survey.location_id
+	toColumn: dim_location.location_id
+
+relationship f92e9e33-ffdd-4d72-aa14-91126690240f
+	fromColumn: dim_job.grade_id
+	toColumn: dim_grade.grade_id
+
+relationship e31c9b0e-052e-4ad9-935b-3a7d20be63f6
+	isActive: false
+	fromColumn: dim_employee.location_id
+	toColumn: dim_location.location_id
+
+relationship 1f37709d-545f-41c1-81b0-caa5f94e8df3
+	isActive: false
+	fromColumn: dim_employee.job_id
+	toColumn: dim_job.job_id
